@@ -1,0 +1,9 @@
+{
+  "revision": "HD20.1 / ROM-FIX-1",
+  "app_bytes": 1939184,
+  "app_sha256": "12a1ea6f460638ab87fb53391052f64cdfd320c8977552d0e511dccdf83cc135",
+  "tests": "ASan/UBSan: raw, byte-swapped, mirrored, padded, encrypted with synthetic own key; corrupt/archive/ADF rejection; full and short buffered reads",
+  "image_validation": "ESP32-P4 checksum and validation hash valid; preserved HD20 installer marker",
+  "hardware_tested": false,
+  "personal_rom_examined": false
+}

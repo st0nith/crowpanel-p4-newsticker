@@ -1,0 +1,19 @@
+{
+  "revision": "HD20.8",
+  "app_bytes": 2347936,
+  "sha256": "ed381623baa2e7d04e5c3a339084396e065437ff1a34c82cb7eec07bdc9ff75f",
+  "tests": [
+    "Arduino-ESP32 4.0.0 ESP32-P4 Before v3 compile",
+    "ASan/UBSan pixel equivalence for all four rotations and inversion/swap combinations with full frames and clipping",
+    "Exact nearest-neighbor scaling maps and unchanged-frame/forced-redraw state tests",
+    "ASan/UBSan actual A500 test ROM boot and four-drive write/persistence tests",
+    "ELF confirmed hot core functions in internal SRAM; USB host entrypoints absent",
+    "Existing HD20 web installer mock against latest image including failure cases",
+    "ESP32-P4 image checksum and validation hash valid"
+  ],
+  "host_render_benchmark": "Mac host -Os benchmark, 40 full 1024x600 frames, rotation1/invert: reference=24981 us optimized=7943 us. Desktop timings only; no ESP32/game FPS claim.",
+  "physical_game_speedup_measured": false,
+  "hardware_tested": false,
+  "baseline_user_confirmed": "HD20.7 emulator + M350s BLE functional",
+  "radio_configuration_changed": false
+}

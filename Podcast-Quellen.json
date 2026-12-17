@@ -1,0 +1,28 @@
+{
+  "default_name": "Sharkbite",
+  "website": "https://sharkbite-podcast.de/",
+  "feed": "https://anchor.fm/s/f22de04/podcast/rss",
+  "checked": "2026-12-14",
+  "audio_library": {
+    "version": "4.0.1",
+    "commit": "f7b0d1e673def014bd5818fe8574ba3f07bd6262",
+    "source": "https://github.com/schreibfaul1/ESP32-audioI2S",
+    "crowpanel_patch": "HD14 recovery retained; HD19 serialized local goal audio without reopening podcast streams",
+    "archive": "Bibliotheken/ESP32-audioI2S-CrowPanel-HD19.zip"
+  },
+  "hardware_reference": "https://github.com/Elecrow-RD/CrowPanel-Advanced-9inch-ESP32-P4-HMI-AI-Display-1024x600-IPS-Touch-Screen/tree/master/example/V1.2/Arduino_Code/Lesson11-Playback_After_Recording",
+  "artwork": {
+    "example": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/2439433/2439433-1627666223181-c068430149d02.jpg",
+    "selection": "episode image, otherwise channel image",
+    "max_download_bytes": 2097152,
+    "display_pixels": {
+      "landscape": 192,
+      "portrait": 288
+    },
+    "limits": {
+      "baseline_jpeg_max_dimension": 4096,
+      "png_progressive_jpeg_max_dimension": 1024
+    },
+    "embedded_decoder": "esp_new_jpeg from Arduino-ESP32 4.0.0; stb_image software fallback"
+  }
+}

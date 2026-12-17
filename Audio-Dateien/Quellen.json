@@ -1,0 +1,18 @@
+{
+  "firmware": "HD19",
+  "encoding": "IMA ADPCM, 4-bit mono, 16000 Hz; decoded inside existing I2S output task",
+  "clips": {
+    "goal": {
+      "original": "goal.mp3",
+      "sha256": "c9d26996eb9740c5d4a4354361ff001d165cd3b211291b00a9e351aabfc050ef",
+      "samples": 111436,
+      "duration_seconds": 6.96475
+    },
+    "goalhorn": {
+      "original": "goalhorn.mp3",
+      "sha256": "40bf319f870f694c308a7bf81be8c1003f3f713a7daedad73a22ea22e6305a7a",
+      "samples": 61858,
+      "duration_seconds": 3.866125
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Eigene .adf-Dateien hier ablegen. Keine Spiele enthalten.
+Die Firmware oeffnet ADF-Dateien schreibgeschuetzt.

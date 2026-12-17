@@ -1,0 +1,26 @@
+{
+  "port": "CrowPanel Advanced 9.0 V1.2 AP074; experimental A500 interpreter",
+  "source_snapshots": [
+    {
+      "repository": "https://github.com/rlucencic/esp32ami",
+      "commit": "84056d4bee6350aba4d17ed7e526543bbf0d2886",
+      "download_sha256": "f9cbb6ae3df3e5bcbd9b6b6e6505c41b11cfe3a0ee33980f92998c81151f9060"
+    },
+    {
+      "repository": "https://github.com/rlucencic/esp32emu",
+      "commit": "935d5563ca59289a10d4e0ff135993ed6cfe2a8f",
+      "download_sha256": "e7f43b6276f360a0838f407ab473b148e5a984fad1edfd2fc92cc16df080c67e"
+    }
+  ],
+  "changes": [
+    "Native CrowPanel display/touch/audio/SD adapters; standalone app1 and ticker launcher/uploader",
+    "OCS interpreter; JIT/debugger off; four read/write ADF drives and reserve slot; RP9/HDF UI not offered",
+    "Arduino-compatible flattened include paths and header extensions; O2 core build",
+    "Experimental Pebble M350s BLE mouse via bundled Arduino-ESP32 4.0.0 BLE library; touchpad and keyboard UI; USB host removed",
+    "Dedicated SD card slot 0; C6 ESP-Hosted slot 1; compile-time collision guard",
+    "Synthetic own ROM test only; no proprietary ROMs or games included",
+    "HD20.8: signature-aware presenter, cached scaling, stride-based RGB565 blit, IRAM hot functions, runtime emulation-speed diagnostics",
+    "HD20.9: double DSI buffers with frame-complete fence, persisted BLE peer/auto reconnect, tile menu and original CC0 Boingball artwork; small Share Tech Mono fonts (SIL OFL)"
+  ],
+  "hardware_tested": false
+}

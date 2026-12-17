@@ -1,0 +1,1154 @@
+{
+  "export_date": "2026-12-08",
+  "result_window": "7 days; ESPN individual date requests; DEL/DEL2 +3 upcoming days",
+  "sources": {
+    "del-games": "https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/league-matches/2026/1.json",
+    "del-table": "https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/tables/2026/1.json",
+    "del2-table": "https://www.del-2.org/tabelle/",
+    "del2-games": "https://www.del-2.org/spielplan/",
+    "nhl-games": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?limit=100",
+    "nhl-table": "https://site.api.espn.com/apis/v2/sports/hockey/nhl/standings",
+    "nhl-teams": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams?limit=100",
+    "nba-games": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?limit=100",
+    "nba-table": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings",
+    "nba-teams": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams?limit=100",
+    "nfl-games": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?limit=100",
+    "nfl-table": "https://site.api.espn.com/apis/v2/sports/football/nfl/standings",
+    "nfl-teams": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams?limit=100",
+    "bundesliga-games": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard?limit=100",
+    "bundesliga-table": "https://site.api.espn.com/apis/v2/sports/soccer/ger.1/standings",
+    "bundesliga-teams": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/teams?limit=100"
+  },
+  "teams": [
+    {
+      "league": 0,
+      "id": 7,
+      "name": "Carolina Hurricanes",
+      "abbr": "CAR",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/car.png"
+    },
+    {
+      "league": 0,
+      "id": 11,
+      "name": "New Jersey Devils",
+      "abbr": "NJ",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/nj.png"
+    },
+    {
+      "league": 0,
+      "id": 14,
+      "name": "Ottawa Senators",
+      "abbr": "OTT",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/ott.png"
+    },
+    {
+      "league": 0,
+      "id": 20,
+      "name": "Tampa Bay Lightning",
+      "abbr": "TB",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/tb.png"
+    },
+    {
+      "league": 0,
+      "id": 26,
+      "name": "Florida Panthers",
+      "abbr": "FLA",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/fla.png"
+    },
+    {
+      "league": 0,
+      "id": 1,
+      "name": "Boston Bruins",
+      "abbr": "BOS",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/bos.png"
+    },
+    {
+      "league": 0,
+      "id": 10,
+      "name": "Montreal Canadiens",
+      "abbr": "MTL",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/mtl.png"
+    },
+    {
+      "league": 0,
+      "id": 12,
+      "name": "New York Islanders",
+      "abbr": "NYI",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/nyi.png"
+    },
+    {
+      "league": 0,
+      "id": 13,
+      "name": "New York Rangers",
+      "abbr": "NYR",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/nyr.png"
+    },
+    {
+      "league": 0,
+      "id": 2,
+      "name": "Buffalo Sabres",
+      "abbr": "BUF",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/buf.png"
+    },
+    {
+      "league": 0,
+      "id": 23,
+      "name": "Washington Capitals",
+      "abbr": "WSH",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/wsh.png"
+    },
+    {
+      "league": 0,
+      "id": 29,
+      "name": "Columbus Blue Jackets",
+      "abbr": "CBJ",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/cbj.png"
+    },
+    {
+      "league": 0,
+      "id": 21,
+      "name": "Toronto Maple Leafs",
+      "abbr": "TOR",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/tor.png"
+    },
+    {
+      "league": 0,
+      "id": 15,
+      "name": "Philadelphia Flyers",
+      "abbr": "PHI",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/phi.png"
+    },
+    {
+      "league": 0,
+      "id": 16,
+      "name": "Pittsburgh Penguins",
+      "abbr": "PIT",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/pit.png"
+    },
+    {
+      "league": 0,
+      "id": 5,
+      "name": "Detroit Red Wings",
+      "abbr": "DET",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/det.png"
+    },
+    {
+      "league": 0,
+      "id": 30,
+      "name": "Minnesota Wild",
+      "abbr": "MIN",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/min.png"
+    },
+    {
+      "league": 0,
+      "id": 6,
+      "name": "Edmonton Oilers",
+      "abbr": "EDM",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/edm.png"
+    },
+    {
+      "league": 0,
+      "id": 17,
+      "name": "Colorado Avalanche",
+      "abbr": "COL",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/col.png"
+    },
+    {
+      "league": 0,
+      "id": 37,
+      "name": "Vegas Golden Knights",
+      "abbr": "VGK",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/vgk.png"
+    },
+    {
+      "league": 0,
+      "id": 9,
+      "name": "Dallas Stars",
+      "abbr": "DAL",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/dal.png"
+    },
+    {
+      "league": 0,
+      "id": 27,
+      "name": "Nashville Predators",
+      "abbr": "NSH",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/nsh.png"
+    },
+    {
+      "league": 0,
+      "id": 19,
+      "name": "St. Louis Blues",
+      "abbr": "STL",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/stl.png"
+    },
+    {
+      "league": 0,
+      "id": 129764,
+      "name": "Utah Mammoth",
+      "abbr": "UTA",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/uta.png"
+    },
+    {
+      "league": 0,
+      "id": 28,
+      "name": "Winnipeg Jets",
+      "abbr": "WPG",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/wpg.png"
+    },
+    {
+      "league": 0,
+      "id": 124292,
+      "name": "Seattle Kraken",
+      "abbr": "SEA",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/sea.png"
+    },
+    {
+      "league": 0,
+      "id": 25,
+      "name": "Anaheim Ducks",
+      "abbr": "ANA",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/ana.png"
+    },
+    {
+      "league": 0,
+      "id": 18,
+      "name": "San Jose Sharks",
+      "abbr": "SJ",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/sj.png"
+    },
+    {
+      "league": 0,
+      "id": 8,
+      "name": "Los Angeles Kings",
+      "abbr": "LA",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/la.png"
+    },
+    {
+      "league": 0,
+      "id": 3,
+      "name": "Calgary Flames",
+      "abbr": "CGY",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/cgy.png"
+    },
+    {
+      "league": 0,
+      "id": 4,
+      "name": "Chicago Blackhawks",
+      "abbr": "CHI",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/chi.png"
+    },
+    {
+      "league": 0,
+      "id": 22,
+      "name": "Vancouver Canucks",
+      "abbr": "VAN",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nhl/500/van.png"
+    },
+    {
+      "league": 3,
+      "id": 124,
+      "name": "Borussia Dortmund",
+      "abbr": "DOR",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png"
+    },
+    {
+      "league": 3,
+      "id": 132,
+      "name": "Bayern Munich",
+      "abbr": "MUN",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png"
+    },
+    {
+      "league": 3,
+      "id": 131,
+      "name": "Bayer Leverkusen",
+      "abbr": "B04",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png"
+    },
+    {
+      "league": 3,
+      "id": 126,
+      "name": "SC Freiburg",
+      "abbr": "SCF",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png"
+    },
+    {
+      "league": 3,
+      "id": 11420,
+      "name": "RB Leipzig",
+      "abbr": "RBL",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png"
+    },
+    {
+      "league": 3,
+      "id": 137,
+      "name": "Werder Bremen",
+      "abbr": "SVW",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png"
+    },
+    {
+      "league": 3,
+      "id": 125,
+      "name": "Eintracht Frankfurt",
+      "abbr": "SGE",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png"
+    },
+    {
+      "league": 3,
+      "id": 3841,
+      "name": "FC Augsburg",
+      "abbr": "FCA",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/3841.png"
+    },
+    {
+      "league": 3,
+      "id": 2950,
+      "name": "Mainz",
+      "abbr": "M05",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/2950.png"
+    },
+    {
+      "league": 3,
+      "id": 10388,
+      "name": "SV Elversberg",
+      "abbr": "ELV",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/10388.png"
+    },
+    {
+      "league": 3,
+      "id": 127,
+      "name": "Hamburg SV",
+      "abbr": "HSV",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png"
+    },
+    {
+      "league": 3,
+      "id": 134,
+      "name": "VfB Stuttgart",
+      "abbr": "VFB",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png"
+    },
+    {
+      "league": 3,
+      "id": 122,
+      "name": "FC Cologne",
+      "abbr": "KOE",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/122.png"
+    },
+    {
+      "league": 3,
+      "id": 3307,
+      "name": "SC Paderborn 07",
+      "abbr": "SCP",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png"
+    },
+    {
+      "league": 3,
+      "id": 7911,
+      "name": "TSG Hoffenheim",
+      "abbr": "TSG",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png"
+    },
+    {
+      "league": 3,
+      "id": 133,
+      "name": "Schalke 04",
+      "abbr": "S04",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png"
+    },
+    {
+      "league": 3,
+      "id": 598,
+      "name": "1. FC Union Berlin",
+      "abbr": "FCU",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png"
+    },
+    {
+      "league": 3,
+      "id": 268,
+      "name": "Borussia Mönchengladbach",
+      "abbr": "BMG",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png"
+    },
+    {
+      "league": 4,
+      "id": 10,
+      "name": "Tennessee Titans",
+      "abbr": "TEN",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png"
+    },
+    {
+      "league": 4,
+      "id": 24,
+      "name": "Los Angeles Chargers",
+      "abbr": "LAC",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+    },
+    {
+      "league": 4,
+      "id": 15,
+      "name": "Miami Dolphins",
+      "abbr": "MIA",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png"
+    },
+    {
+      "league": 4,
+      "id": 2,
+      "name": "Buffalo Bills",
+      "abbr": "BUF",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+    },
+    {
+      "league": 4,
+      "id": 7,
+      "name": "Denver Broncos",
+      "abbr": "DEN",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png"
+    },
+    {
+      "league": 4,
+      "id": 12,
+      "name": "Kansas City Chiefs",
+      "abbr": "KC",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png"
+    },
+    {
+      "league": 4,
+      "id": 30,
+      "name": "Jacksonville Jaguars",
+      "abbr": "JAX",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
+    },
+    {
+      "league": 4,
+      "id": 23,
+      "name": "Pittsburgh Steelers",
+      "abbr": "PIT",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
+    },
+    {
+      "league": 4,
+      "id": 4,
+      "name": "Cincinnati Bengals",
+      "abbr": "CIN",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+    },
+    {
+      "league": 4,
+      "id": 17,
+      "name": "New England Patriots",
+      "abbr": "NE",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
+    },
+    {
+      "league": 4,
+      "id": 5,
+      "name": "Cleveland Browns",
+      "abbr": "CLE",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+    },
+    {
+      "league": 4,
+      "id": 34,
+      "name": "Houston Texans",
+      "abbr": "HOU",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png"
+    },
+    {
+      "league": 4,
+      "id": 13,
+      "name": "Las Vegas Raiders",
+      "abbr": "LV",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png"
+    },
+    {
+      "league": 4,
+      "id": 20,
+      "name": "New York Jets",
+      "abbr": "NYJ",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
+    },
+    {
+      "league": 4,
+      "id": 33,
+      "name": "Baltimore Ravens",
+      "abbr": "BAL",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+    },
+    {
+      "league": 4,
+      "id": 11,
+      "name": "Indianapolis Colts",
+      "abbr": "IND",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+    },
+    {
+      "league": 4,
+      "id": 22,
+      "name": "Arizona Cardinals",
+      "abbr": "ARI",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png"
+    },
+    {
+      "league": 4,
+      "id": 25,
+      "name": "San Francisco 49ers",
+      "abbr": "SF",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+    },
+    {
+      "league": 4,
+      "id": 3,
+      "name": "Chicago Bears",
+      "abbr": "CHI",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png"
+    },
+    {
+      "league": 4,
+      "id": 8,
+      "name": "Detroit Lions",
+      "abbr": "DET",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+    },
+    {
+      "league": 4,
+      "id": 16,
+      "name": "Minnesota Vikings",
+      "abbr": "MIN",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png"
+    },
+    {
+      "league": 4,
+      "id": 19,
+      "name": "New York Giants",
+      "abbr": "NYG",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+    },
+    {
+      "league": 4,
+      "id": 9,
+      "name": "Green Bay Packers",
+      "abbr": "GB",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
+    },
+    {
+      "league": 4,
+      "id": 26,
+      "name": "Seattle Seahawks",
+      "abbr": "SEA",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+    },
+    {
+      "league": 4,
+      "id": 14,
+      "name": "Los Angeles Rams",
+      "abbr": "LAR",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+    },
+    {
+      "league": 4,
+      "id": 29,
+      "name": "Carolina Panthers",
+      "abbr": "CAR",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/car.png"
+    },
+    {
+      "league": 4,
+      "id": 28,
+      "name": "Washington Commanders",
+      "abbr": "WSH",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+    },
+    {
+      "league": 4,
+      "id": 6,
+      "name": "Dallas Cowboys",
+      "abbr": "DAL",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+    },
+    {
+      "league": 4,
+      "id": 27,
+      "name": "Tampa Bay Buccaneers",
+      "abbr": "TB",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+    },
+    {
+      "league": 4,
+      "id": 21,
+      "name": "Philadelphia Eagles",
+      "abbr": "PHI",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+    },
+    {
+      "league": 4,
+      "id": 1,
+      "name": "Atlanta Falcons",
+      "abbr": "ATL",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+    },
+    {
+      "league": 4,
+      "id": 18,
+      "name": "New Orleans Saints",
+      "abbr": "NO",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
+    },
+    {
+      "league": 5,
+      "id": 15,
+      "name": "Milwaukee Bucks",
+      "abbr": "MIL",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
+    },
+    {
+      "league": 5,
+      "id": 30,
+      "name": "Charlotte Hornets",
+      "abbr": "CHA",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png"
+    },
+    {
+      "league": 5,
+      "id": 17,
+      "name": "Brooklyn Nets",
+      "abbr": "BKN",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
+    },
+    {
+      "league": 5,
+      "id": 27,
+      "name": "Washington Wizards",
+      "abbr": "WSH",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
+    },
+    {
+      "league": 5,
+      "id": 4,
+      "name": "Chicago Bulls",
+      "abbr": "CHI",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
+    },
+    {
+      "league": 5,
+      "id": 11,
+      "name": "Indiana Pacers",
+      "abbr": "IND",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png"
+    },
+    {
+      "league": 5,
+      "id": 28,
+      "name": "Toronto Raptors",
+      "abbr": "TOR",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
+    },
+    {
+      "league": 5,
+      "id": 5,
+      "name": "Cleveland Cavaliers",
+      "abbr": "CLE",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png"
+    },
+    {
+      "league": 5,
+      "id": 19,
+      "name": "Orlando Magic",
+      "abbr": "ORL",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png"
+    },
+    {
+      "league": 5,
+      "id": 18,
+      "name": "New York Knicks",
+      "abbr": "NY",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
+    },
+    {
+      "league": 5,
+      "id": 14,
+      "name": "Miami Heat",
+      "abbr": "MIA",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
+    },
+    {
+      "league": 5,
+      "id": 8,
+      "name": "Detroit Pistons",
+      "abbr": "DET",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
+    },
+    {
+      "league": 5,
+      "id": 1,
+      "name": "Atlanta Hawks",
+      "abbr": "ATL",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png"
+    },
+    {
+      "league": 5,
+      "id": 2,
+      "name": "Boston Celtics",
+      "abbr": "BOS",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png"
+    },
+    {
+      "league": 5,
+      "id": 20,
+      "name": "Philadelphia 76ers",
+      "abbr": "PHI",
+      "group": 0,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png"
+    },
+    {
+      "league": 5,
+      "id": 23,
+      "name": "Sacramento Kings",
+      "abbr": "SAC",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png"
+    },
+    {
+      "league": 5,
+      "id": 26,
+      "name": "Utah Jazz",
+      "abbr": "UTAH",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
+    },
+    {
+      "league": 5,
+      "id": 12,
+      "name": "LA Clippers",
+      "abbr": "LAC",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+    },
+    {
+      "league": 5,
+      "id": 3,
+      "name": "New Orleans Pelicans",
+      "abbr": "NO",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
+    },
+    {
+      "league": 5,
+      "id": 21,
+      "name": "Phoenix Suns",
+      "abbr": "PHX",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
+    },
+    {
+      "league": 5,
+      "id": 25,
+      "name": "Oklahoma City Thunder",
+      "abbr": "OKC",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png"
+    },
+    {
+      "league": 5,
+      "id": 6,
+      "name": "Dallas Mavericks",
+      "abbr": "DAL",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
+    },
+    {
+      "league": 5,
+      "id": 9,
+      "name": "Golden State Warriors",
+      "abbr": "GS",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
+    },
+    {
+      "league": 5,
+      "id": 7,
+      "name": "Denver Nuggets",
+      "abbr": "DEN",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+    },
+    {
+      "league": 5,
+      "id": 22,
+      "name": "Portland Trail Blazers",
+      "abbr": "POR",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
+    },
+    {
+      "league": 5,
+      "id": 29,
+      "name": "Memphis Grizzlies",
+      "abbr": "MEM",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
+    },
+    {
+      "league": 5,
+      "id": 16,
+      "name": "Minnesota Timberwolves",
+      "abbr": "MIN",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
+    },
+    {
+      "league": 5,
+      "id": 10,
+      "name": "Houston Rockets",
+      "abbr": "HOU",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+    },
+    {
+      "league": 5,
+      "id": 13,
+      "name": "Los Angeles Lakers",
+      "abbr": "LAL",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
+    },
+    {
+      "league": 5,
+      "id": 24,
+      "name": "San Antonio Spurs",
+      "abbr": "SA",
+      "group": 1,
+      "url": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
+    },
+    {
+      "league": 1,
+      "id": 12,
+      "name": "EHC Red Bull München",
+      "abbr": "RBM",
+      "group": 0,
+      "url": "https://www.penny-del.org/fileadmin/images/teams/2023/team_12.svg"
+    },
+    {
+      "league": 1,
+      "id": 3,
+      "name": "Eisbären Berlin",
+      "abbr": "EBB",
+      "group": 0,
+      "url": "https://www.penny-del.org/fileadmin/images/teams/2023/team_3.svg"
+    },
+    {
+      "league": 1,
+      "id": 14,
+      "name": "Nürnberg Ice Tigers",
+      "abbr": "NIT",
+      "group": 0,
+      "url": "https://www.penny-del.org/fileadmin/images/teams/2023/team_14.svg"
+    },
+    {
+      "league": 1,
+      "id": 2,
+      "name": "Adler Mannheim",
+      "abbr": "MAN",
+      "group": 0,
+      "url": "https://www.penny-del.org/fileadmin/images/teams/2023/team_2.svg"
+    },
+    {
+      "league": 1,
+      "id": 13,
+      "name": "Augsburger Panther",
+      "abbr": "AEV",
+      "group": 0,
+      "url": "https://www.penny-del.org/fileadmin/images/teams/2023/team_13.svg"
+    },
+    {
+      "league": 1,
+      "id": 11,
+      "name": "Kölner Haie",
+      "abbr": "KEC",
+      "group": 0,
+      "url": "https://www.penny-del.org/fileadmin/images/teams/2023/team_11.svg"
+    },
+    {
+      "league": 1,
+      "id": 9,
+      "name": "Pinguins Bremerhaven",
+      "abbr": "BHV",
+      "group": 0,
+      "url": "https://www.penny-del.org/fileadmin/images/teams/2023/team_9.svg"
+    },
+    {
+      "league": 1,
+      "id": 15,
+      "name": "Schwenninger Wild Wings",
+      "abbr": "SWW",
+      "group": 0,
+      "url": "https://www.penny-del.org/fileadmin/images/teams/2023/team_15.svg"
+    },
+    {
+      "league": 1,
+      "id": 6,
+      "name": "Straubing Tigers",
+      "abbr": "STR",
+      "group": 0,
+      "url": "https://www.penny-del.org/fileadmin/images/teams/2023/team_6.svg"
+    },
+    {
+      "league": 1,
+      "id": 1,
+      "name": "ERC Ingolstadt",
+      "abbr": "ING",
+      "group": 0,
+      "url": "https://www.penny-del.org/fileadmin/_processed_/5/c/csm_team_1_7a9cf9eecf.png"
+    },
+    {
+      "league": 1,
+      "id": 7,
+      "name": "Iserlohn Roosters",
+      "abbr": "IEC",
+      "group": 0,
+      "url": "https://www.penny-del.org/fileadmin/images/teams/2023/team_7.svg"
+    },
+    {
+      "league": 1,
+      "id": 5,
+      "name": "Krefeld Pinguine",
+      "abbr": "KEV",
+      "group": 0,
+      "url": "https://www.penny-del.org/fileadmin/_processed_/0/c/csm_team_5_1c690c0c1c.png"
+    },
+    {
+      "league": 1,
+      "id": 8,
+      "name": "Grizzlys Wolfsburg",
+      "abbr": "WOB",
+      "group": 0,
+      "url": "https://www.penny-del.org/fileadmin/images/teams/2023/team_8.svg"
+    },
+    {
+      "league": 1,
+      "id": 44,
+      "name": "Löwen Frankfurt",
+      "abbr": "FRA",
+      "group": 0,
+      "url": "https://www.penny-del.org/fileadmin/images/teams/2023/team_44.svg"
+    },
+    {
+      "league": 2,
+      "id": 7,
+      "name": "Düsseldorfer EG",
+      "abbr": "DEG",
+      "group": 0,
+      "url": "https://assets.holema.de/core/image/G43DSMS7GUYF6X3BGAYTMMJY"
+    },
+    {
+      "league": 2,
+      "id": 44,
+      "name": "Dresdner Eislöwen",
+      "abbr": "DRE",
+      "group": 0,
+      "url": "https://assets.holema.de/core/image/GE4DQXZVGBPV6MZQHFSDAMY"
+    },
+    {
+      "league": 2,
+      "id": 38,
+      "name": "Eisbären Regensburg",
+      "abbr": "EBR",
+      "group": 0,
+      "url": "https://assets.holema.de/core/image/G4ZTCM27GUYF6X3DMQZTCMTF"
+    },
+    {
+      "league": 2,
+      "id": 16,
+      "name": "Starbulls Rosenheim",
+      "abbr": "SBR",
+      "group": 0,
+      "url": "https://assets.holema.de/core/image/G42TKMC7GUYF6XZVGVRWKOLB"
+    },
+    {
+      "league": 2,
+      "id": 36,
+      "name": "Bietigheim Steelers",
+      "abbr": "SCB",
+      "group": 0,
+      "url": "https://assets.holema.de/core/image/G4ZTAOK7GUYF6XZYG4ZTAZDD"
+    },
+    {
+      "league": 2,
+      "id": 27,
+      "name": "EV Landshut",
+      "abbr": "EVL",
+      "group": 0,
+      "url": "https://assets.holema.de/core/image/G42DOMS7GUYF6XZQGBTDANBW"
+    },
+    {
+      "league": 2,
+      "id": 30,
+      "name": "Lausitzer Füchse",
+      "abbr": "LFX",
+      "group": 0,
+      "url": "https://assets.holema.de/core/image/G43DSNC7GUYF6XZYGEYTKMTG"
+    },
+    {
+      "league": 2,
+      "id": 39,
+      "name": "Ravensburg Towerstars",
+      "abbr": "RVT",
+      "group": 0,
+      "url": "https://assets.holema.de/core/image/G43TANS7GUYF6XZUGIZTEYJT"
+    },
+    {
+      "league": 2,
+      "id": 37,
+      "name": "Eispiraten Crimmitschau",
+      "abbr": "EPC",
+      "group": 0,
+      "url": "https://assets.holema.de/core/image/G42DOMC7GUYF6XZQMI2TAOJZ"
+    },
+    {
+      "league": 2,
+      "id": 24,
+      "name": "EHC Freiburg",
+      "abbr": "FRB",
+      "group": 0,
+      "url": "https://assets.holema.de/core/image/G42DMOK7GUYF6X3FGZTDKODD"
+    },
+    {
+      "league": 2,
+      "id": 17,
+      "name": "EC Kassel Huskies",
+      "abbr": "ECK",
+      "group": 0,
+      "url": "https://assets.holema.de/core/image/G43DSMK7GUYF6XZVME4GGOBX"
+    },
+    {
+      "league": 2,
+      "id": 95,
+      "name": "ECDC Memmingen Indians",
+      "abbr": "MEM",
+      "group": 0,
+      "url": "https://assets.holema.de/core/image/HA3TGNS7GUYF6X3FGBRTAZJU"
+    },
+    {
+      "league": 2,
+      "id": 45,
+      "name": "EC Bad Nauheim",
+      "abbr": "ECN",
+      "group": 0,
+      "url": "https://assets.holema.de/core/image/G4ZTAOC7GUYF6XZTMZSDAM3E"
+    },
+    {
+      "league": 2,
+      "id": 73,
+      "name": "Blue Devils Weiden",
+      "abbr": "BDW",
+      "group": 0,
+      "url": "https://assets.holema.de/core/image/GY3DINS7GUYF6XZSMFRDANJT"
+    }
+  ],
+  "logos": "Team trademarks belong to their respective owners; logos are embedded for identification.",
+  "league_background_logos": {
+    "0": "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png",
+    "1": "https://www.penny-del.org/_assets/e4ccd237e60ebadf8c55c336e47a814f/images/del/PENNY-DEL-LOGO_outline_rgb.svg",
+    "2": "https://www.del-2.org/assets/img/logo.svg",
+    "3": "https://a.espncdn.com/i/leaguelogos/soccer/500/10.png",
+    "4": "https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png",
+    "5": "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png"
+  },
+  "league_background_format": "400x400, 16-colour packed palette, darkened original colours"
+}

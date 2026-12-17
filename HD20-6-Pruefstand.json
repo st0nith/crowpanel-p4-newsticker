@@ -1,0 +1,15 @@
+{
+  "revision": "HD20.6",
+  "app_bytes": 2420848,
+  "sha256": "6b14610a1e9ef0bc8de159d331b6171a6295f1d211e06c499b6c25398a27134a",
+  "tests": [
+    "Arduino-ESP32 4.0.0 ESP32-P4 Before v3 compile",
+    "ASan/UBSan startup phase/reset persistence: normal reset, panic, watchdog, brownout, missing prior stage",
+    "ASan/UBSan UI bounds for twelve menu rows in three themes and two orientations",
+    "Existing HD20 web installer mock against new image: success plus auth/invalid/self-write/size/abort rejection",
+    "ESP32-P4 image checksum and validation hash valid"
+  ],
+  "root_cause_confirmed": false,
+  "hardware_tested": false,
+  "c6_firmware_changed": false
+}

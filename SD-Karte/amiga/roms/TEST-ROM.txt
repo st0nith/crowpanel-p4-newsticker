@@ -1,0 +1,10 @@
+CrowPanel-Test.rom ist ein eigens erstelltes Hardware-Testprogramm.
+Es fuehrt 68000-Code aus, setzt den Grafik-Hintergrund auf Blau und bleibt
+in einer Schleife. Es ist kein Kickstart und enthaelt keine Amiga-OS-Dateien.
+Frei nutzbar unter CC0-1.0; keine Gewaehrleistung.
+
+Programm ab ROM-Offset 0x20, Big Endian:
+2e7c 0007 fffc   MOVE.L #$0007fffc,SP
+33fc 000f 00df f180   MOVE.W #$000f,$00dff180
+60fe   BRA.S *
+Header: 11114ef9 00fc0020; ROM 256 KiB; End-around-carry-Pruefsumme FFFFFFFF.

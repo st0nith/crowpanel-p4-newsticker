@@ -1,0 +1,12 @@
+{
+  "revision": "HD20.4",
+  "app_bytes": 1942352,
+  "sha256": "0ebd6eb3fd7e0f71adfc58d9b1603341268fda964c54dc0403cc7e4b611a1c2f",
+  "tests": [
+    "ASan/UBSan actual A500 core boot",
+    "DF0-DF3 insertion, writeback and eject persistence; fifth hardware drive rejected",
+    "Nine-row menu bounds in three themes and two orientations",
+    "ESP32-P4 image validation and HD20 installer marker"
+  ],
+  "hardware_tested": false
+}

@@ -1,0 +1,17 @@
+{
+  "revision": "HD20.7",
+  "app_bytes": 2338400,
+  "sha256": "cd07013a4e745da1ae67455e8c5f3a600927f48615f43e302cca81f92d4c82c1",
+  "configuration_conflict_confirmed": "Previous SDMMC_HOST_DEFAULT slot 1 conflicted with CONFIG_ESP_HOSTED_SDIO_SLOT=1; card now explicit slot 0, 1-bit/10 MHz; static_assert enforces separation",
+  "tests": [
+    "Arduino-ESP32 4.0.0 ESP32-P4 Before v3 compile",
+    "ASan/UBSan eleven-row UI bounds in three themes and two orientations",
+    "Startup persistence and synthetic BLE HID parser tests passed",
+    "Existing HD20 web installer mock against latest image including failure cases",
+    "ESP32-P4 image checksum and validation hash valid",
+    "ELF checked: usb_host_install/hid_host_install/AmigaUSB absent; AmigaBLE present"
+  ],
+  "hardware_reset_cause_confirmed": false,
+  "hardware_tested": false,
+  "c6_firmware_changed": false
+}

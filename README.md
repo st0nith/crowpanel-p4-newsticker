@@ -1,2 +1,49 @@
-# crowpanel-p4-newsticker
-CrowPanel ESP32-P4 NewsTicker HD20 und Amiga 500 HD20.10 – Firmware, Quellen und Einrichtung
+# CrowPanel P4 NewsTicker & Amiga 500
+
+Firmware für das **Elecrow CrowPanel Advanced 9 Zoll V1.2 / AP074**, ESP32-P4 Before v3 mit ESP32-C6 und 1024 × 600 Pixeln.
+
+## Aktueller Stand
+
+- **NewsTicker HD20:** RSS-Feeds und Webverwaltung, Sportübersichten/Favoriten, Podcasts, mehrere Themes und Startseite.
+- **Amiga HD20.10:** separate A500-Anwendung mit vier beschreibbaren ADF-Laufwerken und Reserve, Disketten-Dropdowns, Vollbild, Bildschirmtastatur, Pebble-M350s-Bluetooth, Boingball-Menü und optimierter Ausgabe. USB-Host wurde entfernt.
+
+Das Projekt ist ein experimenteller Hobby-Port. Der Nutzer hat den Emulator und die Pebble-Verbindung in HD20.7 sowie eine Geschwindigkeitsverbesserung in HD20.8 bestätigt. Bildpuffer, automatische Wiederverbindung und die aktuelle Dropdown-Version sind softwareseitig geprüft; ihre Funktion am Board ist noch nicht vollständig bestätigt.
+
+## Inhalt
+
+| Ordner / Datei | Inhalt |
+| --- | --- |
+| `NewsTickerP4/` | Arduino-Projekt des Tickers (app0) |
+| `Amiga500P4/` | separates Arduino-Projekt des Emulators (app1) |
+| `Firmware/Before-v3/` | vorbereitete Firmware für ESP32-P4 Before v3 |
+| `Bibliotheken/` | mitgelieferte angepasste Audiobibliothek |
+| `SD-Karte/` | Verzeichnisvorlage und eigenes CC0-Test-ROM |
+| `Audio-Dateien/` | Projekt-Sounds |
+| `Vorschau-Amiga/` | gerenderte Menü- und Dropdown-Vorschauen |
+| `Anleitung-P4.md` | Einrichtung des Gesamtprojekts mit Versionsnachträgen |
+| `HD20-10-Liesmich.md` | Installation und Bedienung der aktuellen Amiga-Version |
+| `Amiga500P4/LIESMICH-AMIGA.md` | Amiga-Einrichtung, Steuerung und Grenzen |
+
+Ältere HD20.x-Hinweise und Prüfnachweise dokumentieren die Entwicklung. Für den aktuellen Emulator gelten die Hinweise zu HD20.10. Das PDF-Handbuch beschreibt den älteren HD20-Grundstand; spätere Amiga-Änderungen stehen in den Markdown-Dokumenten.
+
+## Einrichten
+
+Arduino-ESP32 **4.0.0**, Board **ESP32P4 Dev Module**, Chipvariante **Before v3**, PSRAM aktiviert, **16 MB Flash** und die mitgelieferte **custom-Partitionstabelle** verwenden. Weitere Bibliotheken und Einstellungen stehen in `Anleitung-P4.md`.
+
+1. Den Ticker gemäß Anleitung installieren und WLAN/Webinterface einrichten.
+2. **Amiga500P4-app.bin ausschließlich über die Amiga-Installation im Ticker-Webinterface** einspielen. Der direkte Arduino-Upload des Amiga-Sketches würde den Ticker überschreiben.
+3. Eigene ROMs unter `/amiga/roms/`, ADFs unter `/amiga/disks/` auf einer FAT32-SD-Karte ablegen.
+
+Die SD-Karte verwendet SDMMC-Slot 0, die C6-Funkanbindung Slot 1. Dieses Detail ist für gleichzeitigen SD-/Bluetooth-Betrieb erforderlich.
+
+## Zugangsdaten und ROMs
+
+WLAN, Admin-Passwort und Bluetooth-Schlüssel werden auf dem Gerät gespeichert. Persönliche Kickstart-ROMs, Disketten, Schlüsseldateien und lokale Entwicklungsumgebungen gehören nicht ins Repository. `CrowPanel-Test.rom` ist das eigens erzeugte CC0-Test-ROM und kein Kickstart-Ersatz.
+
+## Lizenzen und Herkunft
+
+Fremdquellen und Änderungen sind in `Amiga500P4/Fremdquellen.json` und `Amiga500P4/Lizenzen/` beschrieben. Weitere Hinweise liegen bei Schrift und Bibliotheken. Die enthaltenen Logos, Sounds und Drittanbieterkomponenten behalten ihre jeweiligen Rechte; dieses Repository erteilt keine pauschale Lizenz an diesen Bestandteilen. Die Boingball-Grafik und das eigene Test-ROM sind als CC0 gekennzeichnet.
+
+## Prüfstand
+
+Die versionsbezogenen `*-Pruefstand.json`-Dateien enthalten Softwareprüfungen und Grenzen. Kompilierung und Host-Tests ersetzen keinen Hardwaretest. `build-manifest.json` hält Quell- und Firmwarestände fest.

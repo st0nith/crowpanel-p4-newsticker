@@ -1,0 +1,16 @@
+HD-FIRMWARE FÜR DEIN BESTÄTIGTES BEFORE-v3-BOARD
+
+Firmware: CROWPANEL-P4-9-V12-HD20
+Core: Arduino-ESP32 4.0.0
+Chip Variant: Before v3.00
+Flash: 16MB, Custom / mitgelieferte partitions.csv / 4 MiB APP
+
+Für ein Update mit Erhalt der Einstellungen die Arduino-Anleitung verwenden.
+Die fertige Binärdatei ist ein vollständiges Erstinstallationsimage und ersetzt
+beim Schreiben alle P4-Flashinhalte einschließlich der Einstellungen.
+Der separate ESP32-C6 wird nicht programmiert.
+
+Optional, mit esptool 5; PORT durch den UART0-Port ersetzen:
+esptool --chip esp32p4 --port PORT write-flash 0x0 Before-v3/NewsTickerP4-gesamt.bin
+
+Die HD-Firmware wurde kompiliert, aber noch nicht auf deinem Board visuell getestet.

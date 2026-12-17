@@ -1,0 +1,58 @@
+{
+  "teams": [
+    {
+      "name": "Kölner Haie",
+      "source": "https://s3.eu-west-1.amazonaws.com/de.hokejovyzapis.cz/league-matches/{season}/1.json"
+    },
+    {
+      "name": "Düsseldorfer EG",
+      "source": "https://www.del-2.org/spielplan/"
+    },
+    {
+      "name": "1. FC Nürnberg",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/269/schedule"
+    },
+    {
+      "name": "Schalke 04",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/133/schedule"
+    },
+    {
+      "name": "Chicago Bulls",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/4/schedule"
+    },
+    {
+      "name": "New York Mets",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/teams/21/schedule"
+    },
+    {
+      "name": "Pittsburgh Penguins",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/16/schedule"
+    },
+    {
+      "name": "Seattle Kraken",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/124292/schedule"
+    },
+    {
+      "name": "Pittsburgh Steelers",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/23/schedule"
+    }
+  ],
+  "soccer_future_query": "?fixture=true",
+  "us_live_endpoint": "https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?limit=1000&dates={YYYYMMDD}",
+  "refresh_target_seconds": {
+    "active": 60,
+    "background_after_first_open": 300,
+    "stale": 180,
+    "full_schedule_cache": 3600,
+    "active_live": 15
+  },
+  "score_order": "favorite:opponent; H/A indicates favorite home/away",
+  "verified": "2026-12-15",
+  "hardware_tested": false,
+  "haie_chl": {
+    "calendar": "https://www.haie.de/saison/spielplan/",
+    "live_status": "Official linked https://www.haie.de/gamecenter/... header",
+    "calendar_results": "archived scored games older than 12 hours; recent games require explicit gamecenter status",
+    "mark": "CHL"
+  }
+}

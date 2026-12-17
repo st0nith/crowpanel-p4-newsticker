@@ -1,0 +1,12 @@
+{
+  "revision": "HD20.2",
+  "app_bytes": 1939792,
+  "sha256": "231cba1a0880d10c8cb6163dd4659387a2462f263e5b2f702acdf3295a44cac9",
+  "tests": [
+    "Actual A500 core boot under ASan/UBSan",
+    "ADF writable detection, dirty-track writeback, flush and eject persistence",
+    "UI bounds in all 3 themes, portrait and landscape; top-edge activation bounds",
+    "ESP32-P4 image checksum and validation hash valid; installer marker preserved"
+  ],
+  "hardware_tested": false
+}

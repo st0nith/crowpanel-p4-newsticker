@@ -1,0 +1,1 @@
+The procedural checker-sphere artwork in BoingBallAsset.h was created for this firmware. Dedicated to the public domain under CC0 1.0. No third-party image was copied.

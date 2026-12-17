@@ -1,0 +1,17 @@
+HD19: DIE BISHERIGE AUDIOBIBLIOTHEK ERSETZEN
+
+Arduino IDE: Sketch > Bibliothek einbinden > .ZIP-Bibliothek hinzufuegen.
+ESP32-audioI2S-CrowPanel-HD19.zip aus diesem Ordner installieren.
+Die alte ESP32-audioI2S-Version vorher entfernen bzw. ersetzen, damit Arduino
+nicht versehentlich den alten Ordner verwendet.
+
+Basis: ESP32-audioI2S 4.0.1, Commit f7b0d1e673def014bd5818fe8574ba3f07bd6262
+Upstream: https://github.com/schreibfaul1/ESP32-audioI2S
+CrowPanel-Anpassung: sichere HTTP-Range-Fortsetzung, kein automatischer
+Neustart am Dateianfang, 2-MiB-Eingabepuffer. Details: CROWPANEL-PATCH.md.
+GPL-3.0-Lizenz und vollstaendiger Bibliotheksquellcode im ZIP enthalten.
+Eine unveraenderte neuere Upstream-Version enthaelt diese Anpassung nicht
+automatisch. Die Firmware prueft die benoetigte Erweiterung beim Kompilieren.
+
+HD19 ergaenzt die lokale Torsound-Ausgabe auf demselben I2S-Kanal.
+Die bisherige HTTP-Range-Fortsetzung bleibt enthalten.

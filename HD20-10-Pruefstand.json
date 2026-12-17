@@ -1,0 +1,15 @@
+{
+  "revision": "HD20.10",
+  "app_bytes": 3191632,
+  "sha256": "570abc765f26de94ec05d24930a5bbdf991f3303629e58c137d963db97acb303",
+  "tests": [
+    "Arduino-ESP32 4.0.0 ESP32-P4 Before v3 compile",
+    "ASan/UBSan dropdown controller: all counts 0-32, all five slots, all pages, current selection visibility, page bounds",
+    "ASan/UBSan UI bounds for all slots, three themes, two orientations, long 95-character file names, no list/control overlap",
+    "Actual selection function with simulated mount: exact target, duplicate protection, unchanged selection, reserve no mount, failure rollback including eject refusal",
+    "Existing HD20 web installer mock against latest image including failure cases",
+    "ESP32-P4 image checksum and validation hash valid",
+    "Dropdown previews visually inspected"
+  ],
+  "hardware_tested": false
+}

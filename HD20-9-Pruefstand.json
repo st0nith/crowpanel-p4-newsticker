@@ -1,0 +1,19 @@
+{
+  "revision": "HD20.9",
+  "app_bytes": 3189216,
+  "sha256": "bc871d39610d38e9f8e908b0dccd781963c662e10943446415bbfdb060a888d6",
+  "tests": [
+    "Arduino-ESP32 4.0.0 ESP32-P4 Before v3 compile",
+    "ASan/UBSan two-frame buffer fence: delayed reuse, alternating buffers, uint32 wrap, 100000 switches",
+    "ASan/UBSan rendered landscape/portrait menu in all three themes: no overlapping hit areas, bounds, tile-title widths and multiline detail heights",
+    "Actual BLE save/restore code extracted and tested with mocked NVS/address objects: identity and address type, fallback OTA peer, enable state, 1500ms delayed reconnect, crash suppression",
+    "Startup persistence regression test",
+    "Existing HD20 web installer mock against latest image including failure cases",
+    "ESP32-P4 image checksum and validation hash valid",
+    "Landscape/portrait previews visually inspected"
+  ],
+  "physical_black_line_fix_confirmed": false,
+  "physical_bluetooth_reconnect_tested": false,
+  "hardware_tested": false,
+  "extra_psram_framebuffer_bytes": 1228800
+}

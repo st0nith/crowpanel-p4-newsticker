@@ -1,0 +1,47 @@
+HD20: PODCASTS AUF DEM CROWPANEL P4 9 ZOLL V1.2
+
+1. Den gesamten bisherigen NewsTickerP4-Sketchordner ersetzen.
+2. Arduino: Sketch > Bibliothek einbinden > .ZIP-Bibliothek hinzufuegen:
+   Bibliotheken/ESP32-audioI2S-CrowPanel-HD19.zip aus diesem Paket installieren.
+3. Boardpaket esp32 4.0.0, ESP32P4 Dev Module, Before v3.00,
+   PSRAM Enabled, Flash Size 16MB.
+4. WICHTIG NEU: Partition Scheme = Custom.
+   Die mitgelieferte NewsTickerP4/partitions.csv muss neben der INO bleiben.
+   Die Firmware ist fuer die bisherige 3-MB-App-Partition zu gross.
+5. Ueber UART0 normal mit Arduino hochladen. Keinen kompletten Flash-Erase.
+   Die NVS-Position bleibt gleich; vorhandene Einstellungen bleiben erhalten.
+
+Auf der Hauptseite die Schaltflaeche Podcasts waehlen. Sharkbite ist als lokales RSS-Startabo
+voreingestellt. Folge mit < FOLGE / FOLGE > waehlen, PLAY druecken.
+PLAY/PAUSE setzt die laufende Folge fort. Fuer eine andere ausgewaehlte
+Folge STOP, dann PLAY. Im Webinterface koennen Folgen direkt gestartet
+und bis zu vier RSS-Abos gespeichert werden. Lautstaerke beginnt bei 20 %.
+
+Audio laeuft ueber die angeschlossenen Board-Lautsprecher weiter, wenn
+HAUPTSEITE oder BOOT die Podcastseite verlaesst. STOP beendet die Wiedergabe.
+Kein automatischer Start nach Neustart; kein Spotify-/Apple-Konto noetig.
+
+Das Paket wurde kompiliert und softwareseitig geprueft. Tonausgabe,
+Dauerbetrieb, Pause und Spruenge sind noch auf deinem Board zu bestaetigen.
+Details: Anleitung-P4.md und Handbuch, Kapitel 4, 5 und 16.
+Das Gesamtimage in Firmware/ dient der Erstinstallation und loescht
+beim Schreiben Einstellungen. Fuer das Update den Arduino-Weg verwenden.
+
+Titelbilder werden aus dem RSS-Feed im Hintergrund geladen. Folgenbild hat
+Vorrang vor dem Podcast-Cover. Kein weiterer Bibliotheks-Download erforderlich.
+
+HAUPTSEITE: elf Schaltflaechen oeffnen alle Unterseiten direkt.
+Auf jeder Unterseite sitzt HAUPTSEITE oben rechts unter der Uhr.
+BOOT fuehrt ebenfalls zur Hauptseite; dort oeffnet BOOT die Newsseite.
+Vorhandene Startseiten bleiben erhalten. Im Webinterface kann Hauptseite
+als Startseite gespeichert oder per Display: Hauptseite direkt geoeffnet werden.
+
+HD20 reduziert das Flackern: Die Hauptseite wird nicht mehr sekundenweise
+komplett neu aufgebaut. Alle Seiten zeichnen im PSRAM vor und uebertragen
+nur fertige, geaenderte Zeilen zum Display. Keine neue Einstellung noetig.
+
+WICHTIG FUER HD20: Die alte Audiobibliothek durch das neue CrowPanel-ZIP
+ersetzen. Nur den Sketch zu aktualisieren reicht bei diesem Fix nicht.
+Der Podcastmodus verbindet bei Aussetzern an der bisherigen Byteposition
+weiter und lehnt einen unbemerkten Neustart ab Dateianfang ab.
+Bei weiterem Abbruch die vollstaendige Textdiagnose vor erneutem PLAY sichern.

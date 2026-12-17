@@ -1,0 +1,15 @@
+{
+  "revision": "HD20.5",
+  "app_bytes": 2417552,
+  "sha256": "3b519d71048b7c074d57ab420fda7a509da103577cae7dab682795c7598e3684",
+  "tests": [
+    "Arduino-ESP32 4.0.0 P4 Before v3 compile",
+    "ASan/UBSan HID descriptor parser: signed 12-bit XY, button bits, report ID, short input, 20000 random descriptors",
+    "UI eleven-row menu bounds in three themes and landscape/portrait",
+    "Existing HD20 web installer mock tested against new image: success plus auth/invalid/self-write/size/abort rejection",
+    "ESP32-P4 image checksum and validation hash valid"
+  ],
+  "hardware_tested": false,
+  "m350s_pairing_tested": false,
+  "c6_firmware_changed": false
+}
