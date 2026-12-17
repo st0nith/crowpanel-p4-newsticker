@@ -34,6 +34,6 @@ template<class Surface>void draw(Surface& d,const char* feed,const Podcasts::Cat
  auto art=artwork(d.width(),d.height());Hud::frame(d,art.x-4,art.y-4,art.w+8,art.h+8);
  Hud::text(d,art.x+16,art.y+art.h/2-12,"PODCAST",Hud::MUTED);
  const char* labels[]={"< FOLGE",playback.state==Podcasts::State::Connecting?"VERBINDE":playback.state==Podcasts::State::Playing?"PAUSE":playback.state==Podcasts::State::Paused?"WEITER":"PLAY","STOP","FOLGE >","VOL -","VOL +","-30 SEK","+30 SEK","HAUPTSEITE","FEEDS LADEN","ABO WECHSELN"};
- for(int i=0;i<=Subscription;++i){auto r=button(d.width(),d.height(),i);Hud::frame(d,r.x,r.y,r.w,r.h);if(i==Toggle)d.fillRect(r.x,r.y,r.w,r.h,Hud::ORANGE);Hud::fitText(d,r.x+10,r.y+(r.h-26)/2,r.w-20,labels[i],i==Toggle?Hud::ON_ACCENT:Hud::TEXT);}
+ for(int i=0;i<=Subscription;++i){auto r=button(d.width(),d.height(),i);if(Hud::dashboard())DashboardUI::button(d,r.x,r.y,r.w,r.h,i==Toggle);else{Hud::frame(d,r.x,r.y,r.w,r.h);if(i==Toggle)d.fillRect(r.x,r.y,r.w,r.h,Hud::ORANGE);}Hud::fitText(d,r.x+10,r.y+(r.h-26)/2,r.w-20,labels[i],i==Toggle?Hud::ON_ACCENT:Hud::TEXT);}
 }
 }

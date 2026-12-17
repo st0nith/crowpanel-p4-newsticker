@@ -4,9 +4,12 @@
 #include "SmoothText.h"
 #include "DisplayTheme.h"
 #include "CyberGraphics.h"
+#include "DashboardText.h"
+#include "DashboardUI.h"
 namespace Hud {
 inline uint8_t currentTheme=DisplayTheme::Division;inline uint32_t themeRevision=0;
 inline uint16_t BACKGROUND=0x18c2,PANEL=0x2944,LINE=0x5acb,ORANGE=0xfc40,TEXT=0xef5b,MUTED=0xad34,SECONDARY=0xfc40,ON_ACCENT=0xef5b;
+inline bool dashboard(){return currentTheme==DisplayTheme::Dashboard;}
 inline bool cyber(){return currentTheme==DisplayTheme::Cyberpunk;}
 inline bool blade(){return currentTheme==DisplayTheme::BladeRunner;}
 inline void applyTheme(uint8_t id){currentTheme=DisplayTheme::normalized(id);const auto&p=DisplayTheme::palette(currentTheme);BACKGROUND=p.background;PANEL=p.panel;LINE=p.line;ORANGE=p.primary;TEXT=p.text;MUTED=p.muted;SECONDARY=p.secondary;ON_ACCENT=p.onAccent;++themeRevision;}
@@ -21,9 +24,9 @@ template<class Surface>void logoBitmap(Surface&d,int x,int y,const uint16_t*pixe
 constexpr int TICKER_X=32,TICKER_HEIGHT=84,MARGIN=32;
 inline int tickerY(int height){return height/2-14;}
 template<class Surface>
-void text(Surface& d,int x,int y,const char* value,uint16_t color=TEXT,int size=1){SmoothText::draw(d,x,y,value,color,size);}
+void text(Surface& d,int x,int y,const char* value,uint16_t color=TEXT,int size=1){if(dashboard())DashboardText::draw(d,x,y,value,color,size);else SmoothText::draw(d,x,y,value,color,size);}
 template<class Surface>
-void fitText(Surface& d,int x,int y,int width,const char* value,uint16_t color=TEXT,int size=1){SmoothText::draw(d,x,y,value,color,size,width);}
+void fitText(Surface& d,int x,int y,int width,const char* value,uint16_t color=TEXT,int size=1){if(dashboard())DashboardText::draw(d,x,y,value,color,size,width);else SmoothText::draw(d,x,y,value,color,size,width);}
 template<class Surface>
 void ring(Surface& d,int cx,int cy,int radius,uint16_t color){
   for(int y=-radius-2;y<=radius+2;++y)for(int x=-radius-2;x<=radius+2;++x){
@@ -34,11 +37,13 @@ void ring(Surface& d,int cx,int cy,int radius,uint16_t color){
 }
 template<class Surface>
 void segments(Surface& d,int x,int y,int width,int count,int filled,uint16_t color=TEXT){
+  if(dashboard()){DashboardUI::round(d,x,y,width,7,3,LINE);if(filled>0)DashboardUI::round(d,x,y,width*filled/count,7,3,color);return;}
   int gap=4,cell=(width-gap*(count-1))/count;
   for(int i=0;i<count;++i){d.fillRect(x+i*(cell+gap),y,cell,9,i<filled?color:LINE);if(blade())d.fillRect(x+i*(cell+gap),y+3,cell,3,BACKGROUND);}
 }
 template<class Surface>
 void frame(Surface& d,int x,int y,int w,int h){
+  if(dashboard()){DashboardUI::card(d,x,y,w,h);return;}
   d.fillRect(x,y,w,h,PANEL);
   if(cyber()){CyberGraphics::border(d,x,y,w,h,LINE,SECONDARY);return;}
   d.drawFastHLine(x,y,w,LINE);d.drawFastHLine(x,y+h-1,w,LINE);
@@ -47,16 +52,18 @@ void frame(Surface& d,int x,int y,int w,int h){
 }
 template<class Surface>
 void mark(Surface& d,int x,int y){
+  if(dashboard()){DashboardUI::button(d,x-24,y-24,48,48,true);text(d,x-10,y-17,"+",TEXT,3);return;}
   if(cyber()){CyberGraphics::chip(d,x-28,y-28,ORANGE,SECONDARY,BACKGROUND);return;}
   if(blade()){ring(d,x,y,23,ORANGE);ring(d,x,y,14,SECONDARY);d.fillRect(x-3,y-3,7,7,ORANGE);d.drawFastHLine(x-30,y,16,SECONDARY);d.drawFastHLine(x+15,y,16,SECONDARY);d.drawFastVLine(x,y-30,16,ORANGE);d.drawFastVLine(x,y+15,16,ORANGE);return;}
   d.fillRect(x-25,y-25,50,50,ORANGE);ring(d,x,y,18,TEXT);
   d.fillRect(x-2,y-11,4,22,TEXT);d.fillRect(x-11,y-2,22,4,TEXT);
 }
 inline bool homeHit(int width,int x,int y){return x>=width-180&&x<width-24&&y>=50&&y<90;}
-template<class Surface>void homeButton(Surface& d){frame(d,d.width()-180,50,156,40);fitText(d,d.width()-166,57,128,"HAUPTSEITE",TEXT);}
+template<class Surface>void homeButton(Surface& d){if(dashboard()){DashboardUI::button(d,d.width()-180,50,156,40);text(d,d.width()-151,58,"Hauptseite",TEXT);return;}frame(d,d.width()-180,50,156,40);fitText(d,d.width()-166,57,128,"HAUPTSEITE",TEXT);}
 template<class Surface>
 void base(Surface& d){
   d.fillScreen(BACKGROUND);
+  if(dashboard()){mark(d,49,49);text(d,92,16,"Dein Dashboard",TEXT,2);text(d,92,62,"ALLES AUF EINEN BLICK",MUTED);homeButton(d);text(d,d.width()-168,16,"--:--",MUTED);d.drawFastHLine(24,110,d.width()-48,LINE);return;}
   if(cyber()){
     CyberGraphics::circuit(d,d.width(),d.height(),SmoothText::blend(BACKGROUND,SECONDARY,5));
     mark(d,49,49);text(d,90,16,"NETWORK // 77",ORANGE,2);text(d,92,62,"PERSONAL DATA TERMINAL",SECONDARY);

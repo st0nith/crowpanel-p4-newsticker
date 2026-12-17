@@ -1,0 +1,44 @@
+{
+  "revision": "HD21",
+  "ticker_app_bytes": 4158032,
+  "amiga_app_bytes": 3275216,
+  "partition_bytes_each": 4194304,
+  "ticker_remaining_bytes": 36272,
+  "amiga_remaining_bytes": 919088,
+  "firmware_sha256": {
+    "Amiga500P4-app.bin": "79d69cfc8fde1647044ecf6d50a4a43cf4a3b06b2401f2c12b18829882d8b711",
+    "NewsTickerP4-gesamt.bin": "aaa75eca3499e2d972795b92ae56f8b627e4f3c1a3d6e95f30219d0430063339",
+    "NewsTickerP4-app.bin": "ca23bab0c5cda422d1885148b5e32fa64e2702c9d8fd2708f6810fd342ef5d0e"
+  },
+  "hardware_tested": false,
+  "browser_visual_test": false,
+  "browser_test_limit": "Local HTTP listener denied by environment; file URL not permitted by browser policy. CSS fixture included for manual review.",
+  "tests": [
+    "Arduino-ESP32 4.0.0, ESP32-P4 Before v3, PSRAM, 16 MB, custom partitions: both apps compile",
+    "ASan/UBSan: actual renderers for all four themes, landscape and portrait, populated sport and podcast content",
+    "ASan/UBSan: all eleven home destinations, no overlapping targets, every back button and all four touch-coordinate rotations",
+    "ASan/UBSan: five disk dropdowns, all themes, both orientations, long filenames and no list/control overlap",
+    "ASan/UBSan: proportional ticker pixel-equivalence through final glyph, offscreen clipping and end-gap completion",
+    "Existing four-feed selection, shortage and 4096-character scroll regression passes",
+    "Existing authenticated/CSRF Amiga installer mocked against both new images: correct image, wrong image, oversize, failed validation and cancellation",
+    "Both app images and Before-v3 bootloader checksum and validation hash valid",
+    "Both app images fit actual 4 MiB partitions; partition binary byte-identical to HD20; merged image app0 matches and app1 remains erased for clean install only"
+  ],
+  "visual_review": [
+    "Home",
+    "News",
+    "League results/table",
+    "News + Sport",
+    "Favorites live/non-live",
+    "Podcasts",
+    "Amiga menu/dropdown",
+    "Portrait Home and Amiga"
+  ],
+  "not_tested": [
+    "Physical display/brightness/color correction and touch",
+    "Real hardware scroll timing and long-run memory stability",
+    "Wi-Fi and playback with physical audio",
+    "Physical BLE reconnect, emulator and DSI output",
+    "Webinterface desktop/mobile browser layout"
+  ]
+}

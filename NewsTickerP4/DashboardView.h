@@ -22,6 +22,7 @@ inline Card snapshot(const Leagues::State&s,uint32_t turn){
  return out;
 }
 template<class Surface>void small(Surface&d,int x,int y,const char*text,uint16_t color=Hud::TEXT,int maxWidth=1000){
+ if(Hud::dashboard()){DashboardText::draw(d,x,y,text,color,0,maxWidth);return;}
  const auto&f=DashboardAssets::font;int right=std::min(int(d.width()),x+maxWidth);
  for(const unsigned char*p=(const unsigned char*)text;*p;++p,x+=f.advance){
   if(x+f.advance>right)break;if(x+f.advance<=0)continue;unsigned c=*p<32||*p>126?'?':*p;const uint8_t*bits=f.data+(c-32)*f.stride;
@@ -32,6 +33,7 @@ template<class Surface>void miniLogo(Surface&d,int x,int y,int league,uint32_t i
  const auto*t=LeagueAssets::find(league,id);if(t)Hud::logoBitmap(d,x,y,DashboardAssets::logos[t-LeagueAssets::teams],ThemeLogoAlpha::small[t-LeagueAssets::teams],14);else small(d,x+3,y,"?",Hud::MUTED,8);
 }
 template<class Surface>void watermark(Surface&d,int league,const Rect&r){
+ if(Hud::dashboard())return;
  int size=std::min(r.h-4,r.w-16),left=r.x+(r.w-size)/2,top=r.y+(r.h-size)/2;
  for(int y=0;y<size;++y)for(int x=0;x<size;++x)d.drawPixel(left+x,top+y,LeagueBackground::pixel(league,x*LeagueBackgroundAssets::Size/size,y*LeagueBackgroundAssets::Size/size,true));
 }
@@ -46,12 +48,12 @@ struct TickerSurface {
 template<class Surface>void begin(Surface&d){
  Hud::base(d);d.fillRect(88,12,d.width()-276,80,Hud::BACKGROUND);
  Hud::fitText(d,92,16,d.width()-292,"NEWS + SPORT",Hud::TEXT,2);Hud::fitText(d,92,62,d.width()-292,"SECHS LIGEN // ZWEI FEEDS",Hud::ORANGE);
- for(int row=0;row<2;++row){int y=newsY(d.height(),row);Hud::frame(d,24,y,d.width()-48,36);d.fillRect(24,y,3,36,Hud::ORANGE);d.drawFastVLine(200,y+5,26,Hud::LINE);}
+ for(int row=0;row<2;++row){int y=newsY(d.height(),row);Hud::frame(d,24,y,d.width()-48,36);if(!Hud::dashboard())d.fillRect(24,y,3,36,Hud::ORANGE);d.drawFastVLine(200,y+5,26,Hud::LINE);}
  d.drawFastHLine(24,d.height()-42,d.width()-48,Hud::LINE);Hud::text(d,24,d.height()-32,"HAUPTSEITE OBEN / NEWS + SPORT",Hud::TEXT);
 }
 template<class Surface>void newsSource(Surface&d,int row,const char*source){int y=newsY(d.height(),row);d.fillRect(32,y+4,164,28,Hud::PANEL);Hud::fitText(d,32,y+4,160,source,Hud::ORANGE);}
 template<class Surface>void result(Surface&d,int league,const Card&c,uint32_t now,bool offline){
- Rect r=card(d.width(),d.height(),league);Hud::frame(d,r.x,r.y,r.w,r.h);watermark(d,league,r);d.fillRect(r.x,r.y,3,r.h,Hud::ORANGE);Hud::text(d,r.x+10,r.y+1,Leagues::names[league],Hud::ORANGE);
+ Rect r=card(d.width(),d.height(),league);Hud::frame(d,r.x,r.y,r.w,r.h);watermark(d,league,r);if(!Hud::dashboard())d.fillRect(r.x,r.y,3,r.h,Hud::ORANGE);Hud::text(d,r.x+10,r.y+1,Leagues::names[league],Hud::ORANGE);
  char value[64];if(c.count)snprintf(value,sizeof(value),"%d-%d/%d",c.start+1,c.start+c.shown,c.count);else snprintf(value,sizeof(value),"--");small(d,r.x+r.w-110,r.y+6,value,Hud::MUTED,102);
  if(!c.shown){small(d,r.x+12,r.y+38,c.error?"ABRUF FEHLER":offline?"OFFLINE":c.updated?"KEINE SPIELE IM ZEITFENSTER":"ERGEBNISSE LADEN ...",Hud::MUTED,r.w-24);return;}
  bool stale=offline||c.error||!c.updated||now-c.updated>240000;

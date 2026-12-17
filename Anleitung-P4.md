@@ -252,3 +252,7 @@ Breite Floppy-Liste, große Aktionskacheln mit kleinerer Schrift, Boingball-Hint
 ## Amiga-Ergänzung HD20.10 – Disketten-Dropdown
 
 DF0–DF3 und RESERVE öffnen jetzt direkt eine Dateiauswahl. LEER wirft aus, ZURUECK/WEITER blättert, X oder ein Tipp außerhalb schließt ohne Änderung. Belegte Dateien sind markiert. Details: HD20-10-Liesmich.md.
+
+## HD21 – Dashboard für die gesamte Oberfläche
+
+Ticker und Amiga liegen jetzt beide in HD21 vor. Neues voreingestelltes Dashboard-Theme mit abgerundeten Karten, proportionaler Figtree-Schrift und orangefarbenen Schaltflächen; die bisherigen drei Themes bleiben wählbar. Das Webinterface und die Amiga-Oberfläche verwenden denselben Stil. **Beide Anwendungen aktualisieren**, ohne den Flashspeicher zu löschen: Ticker normal über Arduino, Amiga-app.bin danach über das Ticker-Webinterface. Das Gesamt-Abbild löscht bei vollständigem Flashen auch den Amiga-Bereich und Einstellungen. Aktuelle Update-Schritte, Vorschauen und Prüfgrenzen: [HD21-Liesmich.md](HD21-Liesmich.md). Das ältere PDF dokumentiert weiterhin den HD20-Grundstand.

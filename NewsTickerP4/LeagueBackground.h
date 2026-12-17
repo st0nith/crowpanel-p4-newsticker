@@ -17,12 +17,13 @@ inline uint16_t pixel(uint8_t league,int x,int y,bool panel){
  uint8_t packed=im.pixels[offset/2],index=(offset&1)?packed&15:packed>>4;if(Hud::currentTheme==DisplayTheme::Division)return panel?im.panel[index]:im.background[index];updatePalette();return themed[league][panel?1:0][index];
 }
 template<class Surface>void paint(Surface&d,uint8_t league,int x,int y,int w,int h,bool panel=false){
- if(league>=6)return;int left=xOrigin(d.width()),top=yOrigin(d.height());
+ if(Hud::dashboard()||league>=6)return;int left=xOrigin(d.width()),top=yOrigin(d.height());
  int x0=std::max(0,std::max(x,left)),y0=std::max(0,std::max(y,top));
  int x1=std::min(int(d.width()),std::min(x+w,left+LeagueBackgroundAssets::Size)),y1=std::min(int(d.height()),std::min(y+h,top+LeagueBackgroundAssets::Size));
  for(int py=y0;py<y1;++py)for(int px=x0;px<x1;++px)d.drawPixel(px,py,pixel(league,px-left,py-top,panel));
 }
 template<class Surface>void frame(Surface&d,uint8_t league,int x,int y,int w,int h){
+ if(Hud::dashboard()){Hud::frame(d,x,y,w,h);return;}
  d.fillRect(x,y,w,h,Hud::PANEL);paint(d,league,x,y,w,h,true);
  if(Hud::cyber()){CyberGraphics::border(d,x,y,w,h,Hud::LINE,Hud::SECONDARY);return;}
  d.drawFastHLine(x,y,w,Hud::LINE);d.drawFastHLine(x,y+h-1,w,Hud::LINE);d.drawFastVLine(x,y,h,Hud::LINE);d.drawFastVLine(x+w-1,y,h,Hud::LINE);

@@ -1,0 +1,1 @@
+Gerenderte Vorschauen aus dem HD21-Quellcode. Sport und Podcast verwenden Beispieldaten, keine aktuellen Ergebnisse. Webinterface-Vorschau.html zeigt dieselben CSS-Regeln mit Beispiel-Formularen; die Speicherknöpfe sind absichtlich ohne Aktion. Ein visueller Browsertest war nicht möglich.

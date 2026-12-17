@@ -57,3 +57,7 @@ Fünf Floppy-Zeilen und große Aktionskacheln mit kleinerer Schrift, Boingball-H
 ## Disketten-Dropdown ab HD20.10
 
 DF0–DF3 und RESERVE öffnen jeweils eine Auswahlliste statt durch die Dateinamen zu schalten. Die Liste beginnt auf der Seite der aktuellen Auswahl, bietet LEER sowie bis zu 32 ADFs auf mehreren Seiten und wird nach erfolgreicher Auswahl geschlossen. X oder Antippen außerhalb bricht ab. Die kleinere Kachelschrift und das Boingball-Menü bleiben erhalten.
+
+## HD21 – Dashboard-Theme
+
+Diese App ist auf HD21 aktualisiert. Sie liest das im Ticker-Webinterface gespeicherte Theme beim Start. Dashboard ergänzt die bisherigen drei Designs: runde Karten und Schaltflächen, proportionale Schrift, gedämpfter Boingball, weiterhin fünf breite Disketten-Dropdowns und große Aktionskacheln. Die übrigen Funktionen bleiben wie oben beschrieben. Installation: HD21-Ticker über Arduino, anschließend diese Amiga500P4-app.bin über dessen Webinterface. Siehe ../HD21-Liesmich.md. Kein physischer Test dieser Revision erfolgt.

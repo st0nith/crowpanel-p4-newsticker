@@ -30,10 +30,10 @@ void drawDashboard(uint32_t now){
   static_assert(SmoothFont::fonts[0].advance==12,"Dashboard ticker metrics changed");
   for(uint8_t row=0;row<2;++row){
    auto&lane=newsLanes[row];canvas.clear();auto window=TickerMotion::visible(lane.scrollX,lane.title.length(),canvas.width(),12);
-   for(size_t i=0;i<window.count;++i){char glyph[]={lane.title[window.first+i],0};SmoothText::draw(canvas,window.x+int(i)*12,2,glyph,Hud::TEXT,1);}
+   if(Hud::dashboard())DashboardText::draw(canvas,lane.scrollX,5,lane.title.c_str(),Hud::TEXT,1);else for(size_t i=0;i<window.count;++i){char glyph[]={lane.title[window.first+i],0};SmoothText::draw(canvas,window.x+int(i)*12,2,glyph,Hud::TEXT,1);}
    tft.drawRGBBitmap(208,DashboardView::newsY(tft.height(),row)+2,canvas.data,canvas.width(),32);
    lane.scrollX-=stepPixels;
-   if(TickerMotion::finished(lane.scrollX,lane.title.length(),12))chooseHeadline(row);
+   if(TickerMotion::finished(lane.scrollX,Hud::dashboard()?DashboardText::width(lane.title.c_str()):lane.title.length(),Hud::dashboard()?1:12))chooseHeadline(row);
   }
  }
 }
