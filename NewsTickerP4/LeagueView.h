@@ -22,21 +22,21 @@ template<class Surface>void draw(Surface&d,uint8_t league,const Leagues::State&s
  snprintf(info,sizeof(info),"TABELLE %d/%d",tp+1,Leagues::pages(s.rowCount,l.tableRows));Hud::text(d,l.tableX,l.tableY-34,info,Hud::ORANGE);
  if(!s.gameCount)Hud::fitText(d,l.gameX,l.gameY,l.gameW,s.gamesError?"ABRUF FEHLER / ERNEUTER VERSUCH":s.gamesUpdated?"KEINE SPIELE IM ZEITFENSTER":"ERGEBNISSE WERDEN GELADEN",Hud::MUTED);
  for(int j=0;j<l.gameRows;++j){int i=gameStart(s.gameCount,gp)+j;if(i>=s.gameCount)break;auto&g=s.games[i];int y=l.gameY+j*GameStep;LeagueBackground::frame(d,league,l.gameX,y,l.gameW,GameHeight);logo(d,l.gameX+6,y+2,league,g.home);logo(d,l.gameX+l.gameW-46,y+2,league,g.away);
-  Hud::fitText(d,l.gameX+52,y,72,g.homeName,Hud::TEXT);Hud::fitText(d,l.gameX+l.gameW-122,y,72,g.awayName,Hud::TEXT);
+  if(Hud::dashboard()){DashboardText::inBox(d,l.gameX+52,y,72,22,g.homeName,Hud::TEXT);DashboardText::inBox(d,l.gameX+l.gameW-122,y,72,22,g.awayName,Hud::TEXT);}else{Hud::fitText(d,l.gameX+52,y,72,g.homeName,Hud::TEXT);Hud::fitText(d,l.gameX+l.gameW-122,y,72,g.awayName,Hud::TEXT);}
   char score[20];if(g.homeScore<0||g.awayScore<0)snprintf(score,sizeof(score),"- : -");else snprintf(score,sizeof(score),"%d:%d",g.homeScore,g.awayScore);
-  int sw=int(strlen(score))*12;Hud::text(d,l.gameX+(l.gameW-sw)/2,y,score,g.state==2?Hud::ORANGE:Hud::TEXT);
+  int sw=int(strlen(score))*12;if(Hud::dashboard())DashboardText::inBox(d,l.gameX,y,l.gameW,22,score,g.state==2?Hud::ORANGE:Hud::TEXT,1,true);else Hud::text(d,l.gameX+(l.gameW-sw)/2,y,score,g.state==2?Hud::ORANGE:Hud::TEXT);
   bool stale=offline||s.gamesError||!s.gamesUpdated||now-s.gamesUpdated>180000;
-  char dt[22];dateText(g.start,dt,sizeof(dt));snprintf(info,sizeof(info),"%s / %s",dt,g.state==2?(stale?"ALT / LIVE?":"LIVE"):g.state==1?"ENDE":"START");Hud::fitText(d,l.gameX+52,y+20,l.gameW-104,info,g.state==2?Hud::ORANGE:Hud::MUTED);
+  char dt[22];dateText(g.start,dt,sizeof(dt));snprintf(info,sizeof(info),"%s / %s",dt,g.state==2?(stale?"ALT / LIVE?":"LIVE"):g.state==1?"ENDE":"START");if(Hud::dashboard())DashboardText::inBox(d,l.gameX+52,y+22,l.gameW-104,22,info,g.state==2?Hud::ORANGE:Hud::MUTED);else Hud::fitText(d,l.gameX+52,y+20,l.gameW-104,info,g.state==2?Hud::ORANGE:Hud::MUTED);
  }
  if(!s.rowCount)Hud::fitText(d,l.tableX,l.tableY,l.tableW,s.tableError?"TABELLE NICHT ERREICHBAR":"TABELLE WIRD GELADEN",Hud::MUTED);
  for(int j=0;j<l.tableRows;++j){int i=tp*l.tableRows+j;if(i>=s.rowCount)break;auto&r=s.rows[i];int y=l.tableY+j*50;LeagueBackground::frame(d,league,l.tableX,y,l.tableW,47);logo(d,l.tableX+32,y+3,league,r.team);
-  char rank[8];snprintf(rank,sizeof(rank),"%02d",r.rank);Hud::text(d,l.tableX+3,y+10,rank,Hud::MUTED);Hud::fitText(d,l.tableX+80,y+2,130,r.name,Hud::TEXT);
-  snprintf(info,sizeof(info),"%s / %d SP",Leagues::groupName(league,r.group),r.played);Hud::fitText(d,l.tableX+80,y+24,150,info,Hud::MUTED);
+  char rank[8];snprintf(rank,sizeof(rank),"%02d",r.rank);if(Hud::dashboard()){DashboardText::inBox(d,l.tableX+3,y,26,47,rank,Hud::MUTED);DashboardText::inBox(d,l.tableX+80,y,130,23,r.name,Hud::TEXT);}else{Hud::text(d,l.tableX+3,y+10,rank,Hud::MUTED);Hud::fitText(d,l.tableX+80,y+2,130,r.name,Hud::TEXT);}
+  snprintf(info,sizeof(info),"%s / %d SP",Leagues::groupName(league,r.group),r.played);if(Hud::dashboard())DashboardText::inBox(d,l.tableX+80,y+24,150,23,info,Hud::MUTED);else Hud::fitText(d,l.tableX+80,y+24,150,info,Hud::MUTED);
   if(league==Leagues::NBA||league==Leagues::NFL)snprintf(info,sizeof(info),"%d-%d",r.wins,r.losses);else snprintf(info,sizeof(info),"%d PKT",r.points);
-  int tw=int(strlen(info))*12;Hud::text(d,l.tableX+l.tableW-tw-8,y+1,info,Hud::ORANGE);
+  int tw=int(strlen(info))*12;if(Hud::dashboard()){tw=DashboardText::width(info);DashboardText::inBox(d,l.tableX+l.tableW-tw-8,y,tw,23,info,Hud::ORANGE);}else Hud::text(d,l.tableX+l.tableW-tw-8,y+1,info,Hud::ORANGE);
   if(league==Leagues::NBA||league==Leagues::NFL)snprintf(info,sizeof(info),"%s%s",r.pct," PCT");else if(league==Leagues::Bundesliga)snprintf(info,sizeof(info),"S%d U%d N%d",r.wins,r.ties,r.losses);else snprintf(info,sizeof(info),"S%d N%d OT%d",r.wins,r.losses,r.ot);
   if(league==Leagues::NFL)snprintf(info,sizeof(info),"T%d %s",r.ties,r.pct);
-  tw=int(strlen(info))*12;Hud::text(d,l.tableX+l.tableW-tw-8,y+24,info,Hud::MUTED);
+  tw=int(strlen(info))*12;if(Hud::dashboard()){tw=DashboardText::width(info);DashboardText::inBox(d,l.tableX+l.tableW-tw-8,y+24,tw,23,info,Hud::MUTED);}else Hud::text(d,l.tableX+l.tableW-tw-8,y+24,info,Hud::MUTED);
  }
  int foot=d.height()-54;d.drawFastHLine(24,foot-7,d.width()-48,Hud::LINE);
  uint32_t gameAge=s.gamesUpdated?(now-s.gamesUpdated)/1000:0,tableAge=s.tableUpdated?(now-s.tableUpdated)/1000:0;

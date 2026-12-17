@@ -32,8 +32,8 @@ template<class Surface>void draw(Surface& d,const char* feed,const Podcasts::Cat
  Hud::fitText(d,32,d.height()-226,d.width()-64,time,Hud::MUTED);
  if(portrait){int filled=playback.duration?int(uint64_t(playback.elapsed)*24/playback.duration):0;if(filled>24)filled=24;Hud::segments(d,40,736,d.width()-96,24,filled,Hud::ORANGE);}
  auto art=artwork(d.width(),d.height());Hud::frame(d,art.x-4,art.y-4,art.w+8,art.h+8);
- Hud::text(d,art.x+16,art.y+art.h/2-12,"PODCAST",Hud::MUTED);
+ if(Hud::dashboard())DashboardText::inBox(d,art.x,art.y,art.w,art.h,"PODCAST",Hud::MUTED,1,true);else Hud::text(d,art.x+16,art.y+art.h/2-12,"PODCAST",Hud::MUTED);
  const char* labels[]={"< FOLGE",playback.state==Podcasts::State::Connecting?"VERBINDE":playback.state==Podcasts::State::Playing?"PAUSE":playback.state==Podcasts::State::Paused?"WEITER":"PLAY","STOP","FOLGE >","VOL -","VOL +","-30 SEK","+30 SEK","HAUPTSEITE","FEEDS LADEN","ABO WECHSELN"};
- for(int i=0;i<=Subscription;++i){auto r=button(d.width(),d.height(),i);if(Hud::dashboard())DashboardUI::button(d,r.x,r.y,r.w,r.h,i==Toggle);else{Hud::frame(d,r.x,r.y,r.w,r.h);if(i==Toggle)d.fillRect(r.x,r.y,r.w,r.h,Hud::ORANGE);}Hud::fitText(d,r.x+10,r.y+(r.h-26)/2,r.w-20,labels[i],i==Toggle?Hud::ON_ACCENT:Hud::TEXT);}
+ for(int i=0;i<=Subscription;++i){auto r=button(d.width(),d.height(),i);if(Hud::dashboard())DashboardUI::button(d,r.x,r.y,r.w,r.h,i==Toggle);else{Hud::frame(d,r.x,r.y,r.w,r.h);if(i==Toggle)d.fillRect(r.x,r.y,r.w,r.h,Hud::ORANGE);}if(Hud::dashboard())DashboardText::inBox(d,r.x+10,r.y,r.w-20,r.h,labels[i],i==Toggle?Hud::ON_ACCENT:Hud::TEXT,1,true);else Hud::fitText(d,r.x+10,r.y+(r.h-26)/2,r.w-20,labels[i],i==Toggle?Hud::ON_ACCENT:Hud::TEXT);}
 }
 }

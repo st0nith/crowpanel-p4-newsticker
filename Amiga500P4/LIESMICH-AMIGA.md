@@ -65,3 +65,7 @@ Diese App ist auf HD21 aktualisiert. Sie liest das im Ticker-Webinterface gespei
 ## HD21.1 – Dashboard-Palette
 
 Dashboard verwendet jetzt dieselben Grundfarben wie Blade Runner mit etwas kräftigerem Pink-Schimmer. Menüaufbau, Boingball, Disketten, BLE und Emulator bleiben unverändert. Aktuelle Installationshinweise: ../HD21-1-Liesmich.md.
+
+## HD21.2 – Textausrichtung
+
+Aktionskacheln, ROM-/Diskettenfelder, Dropdowns, Bildschirmtastatur und Leiste werden im Dashboard-Theme anhand der sichtbaren Schriftmaße zentriert. Farben und Bedienung bleiben erhalten. Siehe ../HD21-2-Liesmich.md.

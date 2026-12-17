@@ -1,0 +1,40 @@
+{
+  "revision": "HD21.2",
+  "scope": [
+    "Center Dashboard text using visible glyph bounds, not nominal font cell height",
+    "Center wrapped text groups in home, Amiga actions, disk fields and dropdown rows",
+    "Center news, sport row contents and button labels without moving touch boxes",
+    "Explicit alignment and consistent input/select dimensions in Dashboard web CSS"
+  ],
+  "ticker_app_bytes": 4162368,
+  "amiga_app_bytes": 3277872,
+  "partition_bytes_each": 4194304,
+  "ticker_remaining_bytes": 31936,
+  "firmware_sha256": {
+    "Amiga500P4-app.bin": "56d10876af8b540162a2f561ee1248ea0bdda1d943cfed3aa5a2843f631e310a",
+    "NewsTickerP4-gesamt.bin": "5ac726365776da6a578832c948d5887594e8e19c430e64801b1bfb26334e0250",
+    "NewsTickerP4-app.bin": "07c50bc83e7d07a1cf59996ac2b9090dcbdbbd2c988f929b0a8c11d9b5981187"
+  },
+  "tests": [
+    "Both apps compile with Arduino-ESP32 4.0.0, Before v3, PSRAM, Custom, strict upload.maximum_size=4194304",
+    "ASan/UBSan visible glyph pixel bounds centered within 2 pixels across all font sizes, mixed case, descenders, numeric text, blank text, clipping and wrapped filenames",
+    "ASan/UBSan all eleven home targets, every back button and four native touch-coordinate rotations; saved page migrations retained",
+    "ASan/UBSan actual populated renderers for all four themes, landscape and portrait",
+    "ASan/UBSan five disk dropdowns across four themes and both orientations, including long filenames",
+    "Unchanged Amiga installer mocked against both new binaries",
+    "App image checksums/hashes valid, both fit 4 MiB, partition table byte-identical to previous version",
+    "Dashboard CSS source checks: explicit button centering, fixed input/select height and padding, no 100% fieldset heights"
+  ],
+  "hardware_tested_this_revision": false,
+  "browser_visual_test": false,
+  "visual_review": [
+    "Podcast controls and artwork placeholder",
+    "Home cards and action arrows",
+    "Amiga action tiles, ROM and disk fields",
+    "Amiga disk dropdown and toolbar controls"
+  ],
+  "limitations": [
+    "Physical appearance and controls not tested this revision",
+    "Web alignment CSS checked; browser visual verification pending"
+  ]
+}

@@ -52,14 +52,14 @@ void frame(Surface& d,int x,int y,int w,int h){
 }
 template<class Surface>
 void mark(Surface& d,int x,int y){
-  if(dashboard()){DashboardUI::button(d,x-24,y-24,48,48,true);text(d,x-10,y-17,"+",ON_ACCENT,3);return;}
+  if(dashboard()){DashboardUI::button(d,x-24,y-24,48,48,true);DashboardText::inBox(d,x-24,y-24,48,48,"+",ON_ACCENT,3,true);return;}
   if(cyber()){CyberGraphics::chip(d,x-28,y-28,ORANGE,SECONDARY,BACKGROUND);return;}
   if(blade()){ring(d,x,y,23,ORANGE);ring(d,x,y,14,SECONDARY);d.fillRect(x-3,y-3,7,7,ORANGE);d.drawFastHLine(x-30,y,16,SECONDARY);d.drawFastHLine(x+15,y,16,SECONDARY);d.drawFastVLine(x,y-30,16,ORANGE);d.drawFastVLine(x,y+15,16,ORANGE);return;}
   d.fillRect(x-25,y-25,50,50,ORANGE);ring(d,x,y,18,TEXT);
   d.fillRect(x-2,y-11,4,22,TEXT);d.fillRect(x-11,y-2,22,4,TEXT);
 }
 inline bool homeHit(int width,int x,int y){return x>=width-180&&x<width-24&&y>=50&&y<90;}
-template<class Surface>void homeButton(Surface& d){if(dashboard()){DashboardUI::button(d,d.width()-180,50,156,40);text(d,d.width()-151,58,"Hauptseite",TEXT);return;}frame(d,d.width()-180,50,156,40);fitText(d,d.width()-166,57,128,"HAUPTSEITE",TEXT);}
+template<class Surface>void homeButton(Surface& d){if(dashboard()){DashboardUI::button(d,d.width()-180,50,156,40);DashboardText::inBox(d,d.width()-180,50,156,40,"Hauptseite",TEXT,1,true);return;}frame(d,d.width()-180,50,156,40);fitText(d,d.width()-166,57,128,"HAUPTSEITE",TEXT);}
 template<class Surface>
 void base(Surface& d){
   d.fillScreen(BACKGROUND);

@@ -260,3 +260,7 @@ Ticker und Amiga liegen jetzt beide in HD21 vor. Neues voreingestelltes Dashboar
 ## HD21.1 – Dashboard-Farben und Webformular
 
 Dashboard übernimmt die Blade-Runner-Palette mit kräftigerem Pink-Schimmer. Display-Anordnung und Funktionen bleiben unverändert. Webbereiche wachsen jetzt ohne feste 100-%-Höhe; Inhaltsbreiten und Abstände sind abgesichert. Einstellungen vollständig beibehalten: **Before v3.00 / PSRAM Enabled / 16 MB / Custom / Erase All Flash Disabled**. Details: [HD21-1-Liesmich.md](HD21-1-Liesmich.md).
+
+## HD21.2 – Textzentrierung
+
+Dashboard-Texte werden anhand der sichtbaren Buchstabenhöhen in ihren Boxen ausgerichtet, einschließlich Amiga, Nachrichten und Sport. Webinterface-Schaltflächen, Eingabefelder und Feed-Beschriftungen sind ebenfalls zentriert. Farben und Funktionen bleiben wie HD21.1. Aktuelle Anleitung: [HD21-2-Liesmich.md](HD21-2-Liesmich.md).
