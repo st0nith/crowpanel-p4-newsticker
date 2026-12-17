@@ -4,12 +4,12 @@ Firmware für das **Elecrow CrowPanel Advanced 9 Zoll V1.2 / AP074**, ESP32-P4 B
 
 ## Neues Dashboard-Theme
 
-HD21 gestaltet Display, separate Amiga-App und Webinterface mit runden dunklen Karten, orangefarbenen Schaltflächen und Figtree-Schrift. Die bisherigen drei Themes bleiben wählbar. Nach dem ersten HD21-Tickerstart ist Dashboard aktiv. [Update-Anleitung](HD21-Liesmich.md) · [Vorschau](Vorschau-Dashboard/Hauptseite.png). Beide Anwendungen aktualisieren; das 16-MB-Gesamtabbild ist nur für eine Neuinstallation vorgesehen und überschreibt Amiga sowie Einstellungen. Hardware- und visueller Web-Browsertest stehen aus.
+HD21.1 übernimmt für Dashboard die Blade-Runner-Farben mit kräftigerem Pink-Schimmer. Display-Anordnung und Funktionen bleiben wie HD21. Überlagernde Webformulare sind durch automatisch wachsende Bereiche und begrenzte Inhaltsbreiten korrigiert. Die bisherigen drei Themes bleiben wählbar. [Update-Anleitung](HD21-1-Liesmich.md) · [Vorschau](Vorschau-Dashboard/Hauptseite.png). Beide Anwendungen aktualisieren; das 16-MB-Gesamtabbild ist nur für eine Neuinstallation vorgesehen und überschreibt Amiga sowie Einstellungen. Die neue Palette und CSS-Korrektur sind softwareseitig geprüft; physischer Test und visueller Web-Browsertest stehen aus.
 
 ## Aktueller Stand
 
-- **NewsTicker HD21:** RSS-Feeds und Webverwaltung, Sportübersichten/Favoriten, Podcasts, mehrere Themes und Startseite.
-- **Amiga HD21:** separate A500-Anwendung mit vier beschreibbaren ADF-Laufwerken und Reserve, Disketten-Dropdowns, Vollbild, Bildschirmtastatur, Pebble-M350s-Bluetooth, Boingball-Menü und optimierter Ausgabe. USB-Host wurde entfernt.
+- **NewsTicker HD21.1:** RSS-Feeds und Webverwaltung, Sportübersichten/Favoriten, Podcasts, mehrere Themes und Startseite.
+- **Amiga HD21.1:** separate A500-Anwendung mit vier beschreibbaren ADF-Laufwerken und Reserve, Disketten-Dropdowns, Vollbild, Bildschirmtastatur, Pebble-M350s-Bluetooth, Boingball-Menü und optimierter Ausgabe. USB-Host wurde entfernt.
 
 Das Projekt ist ein experimenteller Hobby-Port. Der Nutzer hat den Emulator und die Pebble-Verbindung in HD20.7 sowie eine Geschwindigkeitsverbesserung in HD20.8 bestätigt. Bildpuffer, automatische Wiederverbindung und die aktuelle Dropdown-Version sind softwareseitig geprüft; ihre Funktion am Board ist noch nicht vollständig bestätigt.
 
@@ -24,13 +24,14 @@ Das Projekt ist ein experimenteller Hobby-Port. Der Nutzer hat den Emulator und 
 | `SD-Karte/` | Verzeichnisvorlage und eigenes CC0-Test-ROM |
 | `Audio-Dateien/` | Projekt-Sounds |
 | `Vorschau-Dashboard/` | neue HD21-Oberfläche, gerenderte Bilder und lokale HTML-Vorschau |
+| `HD21-1-Liesmich.md` | aktuelles Farbupdate und Korrektur der Webformulare |
 | `HD21-Liesmich.md` | Update beider Anwendungen, neues Theme, Prüfgrenzen |
 | `Vorschau-Amiga/` | gerenderte Menü- und Dropdown-Vorschauen |
 | `Anleitung-P4.md` | Einrichtung des Gesamtprojekts mit Versionsnachträgen |
 | `HD20-10-Liesmich.md` | Installation und Bedienung des älteren Amiga-Stands |
 | `Amiga500P4/LIESMICH-AMIGA.md` | Amiga-Einrichtung, Steuerung und Grenzen |
 
-Ältere HD20.x-Hinweise und Prüfnachweise dokumentieren die Entwicklung. Für den aktuellen Stand beider Anwendungen gelten die Hinweise in HD21-Liesmich.md. Das PDF-Handbuch beschreibt den älteren HD20-Grundstand; spätere Amiga-Änderungen stehen in den Markdown-Dokumenten.
+Ältere HD20.x-Hinweise und Prüfnachweise dokumentieren die Entwicklung. Für den aktuellen Stand beider Anwendungen gelten die Hinweise in HD21-1-Liesmich.md. Das PDF-Handbuch beschreibt den älteren HD20-Grundstand; spätere Amiga-Änderungen stehen in den Markdown-Dokumenten.
 
 ## Einrichten
 

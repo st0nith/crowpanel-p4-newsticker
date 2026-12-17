@@ -256,3 +256,7 @@ DF0–DF3 und RESERVE öffnen jetzt direkt eine Dateiauswahl. LEER wirft aus, ZU
 ## HD21 – Dashboard für die gesamte Oberfläche
 
 Ticker und Amiga liegen jetzt beide in HD21 vor. Neues voreingestelltes Dashboard-Theme mit abgerundeten Karten, proportionaler Figtree-Schrift und orangefarbenen Schaltflächen; die bisherigen drei Themes bleiben wählbar. Das Webinterface und die Amiga-Oberfläche verwenden denselben Stil. **Beide Anwendungen aktualisieren**, ohne den Flashspeicher zu löschen: Ticker normal über Arduino, Amiga-app.bin danach über das Ticker-Webinterface. Das Gesamt-Abbild löscht bei vollständigem Flashen auch den Amiga-Bereich und Einstellungen. Aktuelle Update-Schritte, Vorschauen und Prüfgrenzen: [HD21-Liesmich.md](HD21-Liesmich.md). Das ältere PDF dokumentiert weiterhin den HD20-Grundstand.
+
+## HD21.1 – Dashboard-Farben und Webformular
+
+Dashboard übernimmt die Blade-Runner-Palette mit kräftigerem Pink-Schimmer. Display-Anordnung und Funktionen bleiben unverändert. Webbereiche wachsen jetzt ohne feste 100-%-Höhe; Inhaltsbreiten und Abstände sind abgesichert. Einstellungen vollständig beibehalten: **Before v3.00 / PSRAM Enabled / 16 MB / Custom / Erase All Flash Disabled**. Details: [HD21-1-Liesmich.md](HD21-1-Liesmich.md).

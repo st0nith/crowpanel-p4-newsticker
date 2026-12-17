@@ -61,3 +61,7 @@ DF0–DF3 und RESERVE öffnen jeweils eine Auswahlliste statt durch die Dateinam
 ## HD21 – Dashboard-Theme
 
 Diese App ist auf HD21 aktualisiert. Sie liest das im Ticker-Webinterface gespeicherte Theme beim Start. Dashboard ergänzt die bisherigen drei Designs: runde Karten und Schaltflächen, proportionale Schrift, gedämpfter Boingball, weiterhin fünf breite Disketten-Dropdowns und große Aktionskacheln. Die übrigen Funktionen bleiben wie oben beschrieben. Installation: HD21-Ticker über Arduino, anschließend diese Amiga500P4-app.bin über dessen Webinterface. Siehe ../HD21-Liesmich.md. Kein physischer Test dieser Revision erfolgt.
+
+## HD21.1 – Dashboard-Palette
+
+Dashboard verwendet jetzt dieselben Grundfarben wie Blade Runner mit etwas kräftigerem Pink-Schimmer. Menüaufbau, Boingball, Disketten, BLE und Emulator bleiben unverändert. Aktuelle Installationshinweise: ../HD21-1-Liesmich.md.

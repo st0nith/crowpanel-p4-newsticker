@@ -52,7 +52,7 @@ void frame(Surface& d,int x,int y,int w,int h){
 }
 template<class Surface>
 void mark(Surface& d,int x,int y){
-  if(dashboard()){DashboardUI::button(d,x-24,y-24,48,48,true);text(d,x-10,y-17,"+",TEXT,3);return;}
+  if(dashboard()){DashboardUI::button(d,x-24,y-24,48,48,true);text(d,x-10,y-17,"+",ON_ACCENT,3);return;}
   if(cyber()){CyberGraphics::chip(d,x-28,y-28,ORANGE,SECONDARY,BACKGROUND);return;}
   if(blade()){ring(d,x,y,23,ORANGE);ring(d,x,y,14,SECONDARY);d.fillRect(x-3,y-3,7,7,ORANGE);d.drawFastHLine(x-30,y,16,SECONDARY);d.drawFastHLine(x+15,y,16,SECONDARY);d.drawFastVLine(x,y-30,16,ORANGE);d.drawFastVLine(x,y+15,16,ORANGE);return;}
   d.fillRect(x-25,y-25,50,50,ORANGE);ring(d,x,y,18,TEXT);

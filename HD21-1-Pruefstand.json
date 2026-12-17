@@ -1,0 +1,38 @@
+{
+  "revision": "HD21.1",
+  "scope": [
+    "Dashboard palette now equals Blade Runner",
+    "Stronger pink card glow",
+    "Dashboard web form overflow correction",
+    "Version labels; display geometry and functions unchanged"
+  ],
+  "ticker_app_bytes": 4158976,
+  "amiga_app_bytes": 3275232,
+  "partition_bytes_each": 4194304,
+  "ticker_remaining_bytes": 35328,
+  "firmware_sha256": {
+    "Amiga500P4-app.bin": "00848b9a303ba5493dd96d5569e0d327f7012683669905ed34c5d9118fdfec30",
+    "NewsTickerP4-gesamt.bin": "a1ac6cd6b749a9b26c3006eb4cae582bb8ae822874689bc9269d9dd05f940257",
+    "NewsTickerP4-app.bin": "4f1df1a679986b1f3635f1474e4b74f2aec42aa6d1167ae75dbd2f48b7474261"
+  },
+  "tests": [
+    "Both apps compile with Arduino-ESP32 4.0.0, Before v3, PSRAM, Custom, strict upload.maximum_size=4194304",
+    "ASan/UBSan actual renderers: all four themes, landscape and portrait, populated news/sport/podcast fixtures",
+    "ASan/UBSan five disk dropdowns across four themes and both orientations, including long filenames",
+    "Dashboard palette is an alias of the unchanged Blade Runner palette; no display layout coordinates changed",
+    "CSS source check: no 100% fieldset heights in Dashboard, content-sized sections, min-width:0, max-width:100%, long-content wrapping",
+    "Unchanged Amiga installer mocked against both new binaries",
+    "App image checksums/hashes valid, both fit 4 MiB, partition table byte-identical to previous version"
+  ],
+  "hardware_tested_this_revision": false,
+  "browser_visual_test": false,
+  "prior_hardware_feedback": "User confirmed HD21 boots after selecting appropriate board parameters",
+  "visual_review": [
+    "Dashboard home cyan/pink palette; same card positions and text",
+    "Amiga menu/dropdown render bounds"
+  ],
+  "limitations": [
+    "Physical color appearance and controls not tested this revision",
+    "Web overlap fix reviewed in CSS; desktop/mobile browser visual test pending"
+  ]
+}

@@ -1,5 +1,7 @@
 # HD21 – Dashboard für Display, Amiga und Webinterface
 
+**Aktueller Farbstand: HD21.1.** Dashboard verwendet nun Blade-Runner-Farben mit stärkerem Pink-Schimmer; Webformular-Überlagerungen sind korrigiert. Aktuelle Schritte: [HD21-1-Liesmich.md](HD21-1-Liesmich.md). Die folgenden Designbeschreibungen dokumentieren den ursprünglichen HD21-Stand.
+
 Für Elecrow CrowPanel Advanced 9 Zoll V1.2 / AP074, ESP32-P4 **Before v3**, 1024 × 600. Ticker und separate Amiga-Anwendung tragen jetzt beide HD21.
 
 ## Das neue Design

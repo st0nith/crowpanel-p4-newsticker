@@ -40,9 +40,9 @@ template<class Surface>void draw(Surface& d,const char* time,const char* address
  if(Hud::dashboard()){
   d.fillRect(88,12,d.width()-276,80,Hud::BACKGROUND);Hud::fitText(d,92,16,d.width()-272,"Dein Dashboard",Hud::TEXT,3);Hud::text(d,92,66,"Was moechtest du entdecken?",Hud::MUTED);
   for(int i=0;i<Entries;++i){auto r=tile(d.width(),d.height(),i);bool hero=i<2&&d.width()>d.height();DashboardUI::card(d,r.x,r.y,r.w,r.h,hero);
-   int iy=r.y+(r.h-40)/2;if(i>=2&&i<=7)HomeLeagueLogos::draw(d,i-2,r.x+14,iy);else{DashboardUI::button(d,r.x+14,iy,40,40,i==0);CyberGraphics::icon(d,i,r.x+21,iy+7,26,Hud::TEXT,Hud::ORANGE);}
+   int iy=r.y+(r.h-40)/2;if(i>=2&&i<=7)HomeLeagueLogos::draw(d,i-2,r.x+14,iy);else{DashboardUI::button(d,r.x+14,iy,40,40,i==0);CyberGraphics::icon(d,i,r.x+21,iy+7,26,i==0?Hud::ON_ACCENT:Hud::TEXT,Hud::ORANGE);}
    Hud::fitText(d,r.x+68,hero?r.y+22:iy,r.w-88,names[i],Hud::TEXT,hero?2:1);Hud::fitText(d,r.x+68,hero?r.y+60:iy+26,r.w-88,details[i],Hud::MUTED);
-   if(hero){DashboardUI::button(d,r.x+r.w-50,r.y+r.h-40,32,28,true);Hud::text(d,r.x+r.w-41,r.y+r.h-37,">",Hud::TEXT);}
+   if(hero){DashboardUI::button(d,r.x+r.w-50,r.y+r.h-40,32,28,true);Hud::text(d,r.x+r.w-41,r.y+r.h-37,">",Hud::ON_ACCENT);}
   }connection(d,address,online);return;
  }
  if(Hud::cyber()){
