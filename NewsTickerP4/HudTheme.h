@@ -12,6 +12,7 @@ inline uint16_t BACKGROUND=0x18c2,PANEL=0x2944,LINE=0x5acb,ORANGE=0xfc40,TEXT=0x
 inline bool dashboard(){return currentTheme==DisplayTheme::Dashboard;}
 inline bool cyber(){return currentTheme==DisplayTheme::Cyberpunk;}
 inline bool blade(){return currentTheme==DisplayTheme::BladeRunner;}
+inline bool esper(){return currentTheme==DisplayTheme::Esper;}
 inline void applyTheme(uint8_t id){currentTheme=DisplayTheme::normalized(id);const auto&p=DisplayTheme::palette(currentTheme);BACKGROUND=p.background;PANEL=p.panel;LINE=p.line;ORANGE=p.primary;TEXT=p.text;MUTED=p.muted;SECONDARY=p.secondary;ON_ACCENT=p.onAccent;++themeRevision;}
 // Logos remain in their brand colors; only their original warm matte is rebased.
 inline uint16_t logoPixel(uint16_t c,unsigned alpha){
@@ -45,6 +46,9 @@ template<class Surface>
 void frame(Surface& d,int x,int y,int w,int h){
   if(dashboard()){DashboardUI::card(d,x,y,w,h);return;}
   d.fillRect(x,y,w,h,PANEL);
+  if(esper()){d.drawFastHLine(x,y,w,LINE);d.drawFastHLine(x,y+h-1,w,LINE);d.drawFastVLine(x,y,h,LINE);d.drawFastVLine(x+w-1,y,h,LINE);
+    d.fillRect(x,y,12,2,ORANGE);d.fillRect(x,y,2,12,ORANGE);d.fillRect(x+w-12,y,12,2,ORANGE);d.fillRect(x+w-2,y,2,12,ORANGE);
+    d.fillRect(x,y+h-2,12,2,ORANGE);d.fillRect(x,y+h-12,2,12,ORANGE);d.fillRect(x+w-12,y+h-2,12,2,ORANGE);d.fillRect(x+w-2,y+h-12,2,12,ORANGE);return;}
   if(cyber()){CyberGraphics::border(d,x,y,w,h,LINE,SECONDARY);return;}
   d.drawFastHLine(x,y,w,LINE);d.drawFastHLine(x,y+h-1,w,LINE);
   d.drawFastVLine(x,y,h,LINE);d.drawFastVLine(x+w-1,y,h,LINE);
@@ -53,6 +57,7 @@ void frame(Surface& d,int x,int y,int w,int h){
 template<class Surface>
 void mark(Surface& d,int x,int y){
   if(dashboard()){DashboardUI::button(d,x-24,y-24,48,48,true);DashboardText::inBox(d,x-24,y-24,48,48,"+",ON_ACCENT,3,true);return;}
+  if(esper()){ring(d,x,y,23,ORANGE);ring(d,x,y,14,LINE);d.fillRect(x-3,y-3,7,7,SECONDARY);d.drawFastHLine(x-30,y,12,ORANGE);d.drawFastHLine(x+19,y,12,ORANGE);d.drawFastVLine(x,y-30,12,ORANGE);d.drawFastVLine(x,y+19,12,ORANGE);return;}
   if(cyber()){CyberGraphics::chip(d,x-28,y-28,ORANGE,SECONDARY,BACKGROUND);return;}
   if(blade()){ring(d,x,y,23,ORANGE);ring(d,x,y,14,SECONDARY);d.fillRect(x-3,y-3,7,7,ORANGE);d.drawFastHLine(x-30,y,16,SECONDARY);d.drawFastHLine(x+15,y,16,SECONDARY);d.drawFastVLine(x,y-30,16,ORANGE);d.drawFastVLine(x,y+15,16,ORANGE);return;}
   d.fillRect(x-25,y-25,50,50,ORANGE);ring(d,x,y,18,TEXT);
@@ -63,6 +68,15 @@ template<class Surface>void homeButton(Surface& d){if(dashboard()){DashboardUI::
 template<class Surface>
 void base(Surface& d){
   d.fillScreen(BACKGROUND);
+  if(esper()){
+    // Dunst am unteren Rand: wenige Zeilen, guenstig zu zeichnen
+    for(int row=0;row<140;row+=2){int a=row*6/140;if(a>0)d.fillRect(0,d.height()-140+row,d.width(),2,SmoothText::blend(BACKGROUND,LINE,a));}
+    mark(d,49,49);text(d,92,16,"ESPER // SPORT",ORANGE,2);text(d,92,62,"ANALYSIS UNIT 07",MUTED);
+    homeButton(d);text(d,d.width()-168,16,"--:--",MUTED);
+    d.drawFastHLine(24,98,d.width()-48,ORANGE);
+    for(int x=24;x<d.width()-24;x+=8)d.drawFastVLine(x,99,(x-24)%64==0?9:4,LINE);
+    return;
+  }
   if(dashboard()){mark(d,49,49);text(d,92,16,"Dein Dashboard",TEXT,2);text(d,92,62,"ALLES AUF EINEN BLICK",MUTED);homeButton(d);text(d,d.width()-168,16,"--:--",MUTED);d.drawFastHLine(24,110,d.width()-48,LINE);return;}
   if(cyber()){
     CyberGraphics::circuit(d,d.width(),d.height(),SmoothText::blend(BACKGROUND,SECONDARY,5));

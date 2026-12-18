@@ -18,6 +18,7 @@
 #include "TickerMotion.h"
 #include "NewsSelection.h"
 #include "FourNewsView.h"
+#include "EsperView.h"
 #include "CooperativeClient.h"
 #include "NetworkGate.h"
 #include "LeagueParsers.h"
@@ -243,7 +244,7 @@ html[data-theme=dashboard] button{display:inline-flex;align-items:center;justify
 </style><header><div class='mark' aria-hidden='true'></div><div><p class='eyebrow'>FIELD INTELLIGENCE // RSS CONTROL</p><h1>NEWS // TERMINAL</h1></div></header><p>Feeds bearbeiten, speichern – der Ticker lädt die Änderungen automatisch. Zum Entfernen beide Felder einer Quelle leeren.</p>)HUD");
   if(Hud::dashboard()){h.replace("<html lang='de'>","<html lang='de' data-theme='dashboard'>");h.replace("NEWS // TERMINAL","Dein Dashboard");h.replace("FIELD INTELLIGENCE // RSS CONTROL","CROWPANEL / EINSTELLUNGEN");}
   if(Hud::cyber())h.replace("<html lang='de'>","<html lang='de' data-theme='cyber'>");
-  if(Hud::blade())h.replace("<html lang='de'>","<html lang='de' data-theme='blade'>");
+  if(Hud::blade()||Hud::esper())h.replace("<html lang='de'>","<html lang='de' data-theme='blade'>");
   h += "<form method='post' action='/theme'><input type='hidden' name='csrf' value='"+csrf+"'><fieldset><legend>Design / Theme</legend><label>Darstellung für Display und Webinterface</label><select name='theme'>";
   for(uint8_t i=0;i<DisplayTheme::Count;++i)h += "<option value='"+String(i)+"'"+(Hud::currentTheme==i?" selected":"")+">"+DisplayTheme::name(i)+"</option>";
   h += "</select><button>Theme übernehmen</button><small>Wird sofort übernommen und bleibt nach einem Neustart gespeichert.</small></fieldset></form>";
@@ -540,13 +541,16 @@ void chooseHeadline(uint8_t row){
   xSemaphoreGive(guard);
   lane.scrollX=activePage==DisplayPages::Dashboard?DashboardView::tickerWidth(tft.width()):tft.width()-64;
   if(activePage==DisplayPages::Dashboard){DashboardView::newsSource(tft,row,lane.source.c_str());return;}
+  if(EsperView::active(tft)){lane.scrollX=0;EsperView::newsTile(tft,row,lane.source.c_str(),lane.title.c_str(),channel);return;}
   FourNewsView::header(tft,row,lane.source.c_str(),channel);
   uint32_t active=0;for(auto&item:newsLanes)if(item.feed>=0)active|=1UL<<item.feed;
   String count=String(total)+" MELDUNGEN";FourNewsView::meta(tft,active,count.c_str());
 }
 void resetNews(){
   for(auto&lane:newsLanes)lane.feed=-1;
-  FourNewsView::begin(tft);for(uint8_t row=0;row<4;++row)chooseHeadline(row);
+  if(EsperView::active(tft))EsperView::newsBegin(tft);else FourNewsView::begin(tft);
+  for(uint8_t row=0;row<4;++row)chooseHeadline(row);
+  if(EsperView::active(tft))for(uint8_t row=0;row<4;++row)newsLanes[row].scrollX=-int32_t(row)*(EsperView::NewsDwell/4);  // Kacheln zeitversetzt wechseln
 }
 #include "DashboardRuntime.h"
 #include "PodcastApp.h"
@@ -713,6 +717,16 @@ void loop() {
   }
   if (now-lastFrame>=30) {
     lastFrame=now;
+    if(EsperView::active(tft)){
+      // Esper: statische Kacheln; der Fortschrittsbalken zaehlt die Anzeigedauer, danach naechste Meldung
+      for(uint8_t row=0;row<4;++row){
+        auto&lane=newsLanes[row];int bar=EsperView::newsBarWidth(tft.width());
+        EsperView::newsProgress(tft,row,int(int64_t(-lane.scrollX)*bar/EsperView::NewsDwell));
+        lane.scrollX-=stepPixels*2;
+        if(lane.scrollX<-EsperView::NewsDwell)chooseHeadline(row);
+      }
+      delay(1);return;
+    }
     static_assert(FourNewsView::GlyphWidth==SmoothFont::fonts[1].advance,"News ticker font mismatch");
     DashboardView::TickerSurface canvas{tickerCanvas->getBuffer(),tft.width()-64,FourNewsView::TickerHeight};
     for(uint8_t row=0;row<4;++row){

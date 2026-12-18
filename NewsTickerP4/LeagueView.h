@@ -3,6 +3,7 @@
 #include "LeagueModel.h"
 #include "LeagueBackground.h"
 #include "ThemeLogoAlpha.h"
+#include "EsperView.h"
 #include <time.h>
 namespace LeagueView {
 struct Layout {int gameX,gameY,gameW,gameRows,tableX,tableY,tableW,tableRows;};
@@ -16,6 +17,7 @@ inline Layout layout(int w,int h){
 template<class Surface>void logo(Surface&d,int x,int y,uint8_t league,uint32_t id){auto*t=LeagueAssets::find(league,id);if(t)Hud::logoBitmap(d,x,y,t->logo,ThemeLogoAlpha::large[t-LeagueAssets::teams],40);else{d.fillRect(x,y,40,40,Hud::PANEL);Hud::text(d,x+14,y+6,"?",Hud::MUTED);}}
 inline void dateText(int64_t epoch,char*out,size_t cap,bool withTime=true){time_t t=epoch;struct tm local;localtime_r(&t,&local);strftime(out,cap,withTime?"%d.%m %H:%M":"%d.%m",&local);}
 template<class Surface>void draw(Surface&d,uint8_t league,const Leagues::State&s,uint32_t turn,uint32_t now,bool offline){
+ if(EsperView::active(d)){EsperView::league(d,league,s,turn,now,offline);return;}
  Hud::base(d);LeagueBackground::paint(d,league,0,120,d.width(),d.height()-180);d.fillRect(88,12,d.width()-276,80,Hud::BACKGROUND);char title[40];snprintf(title,sizeof(title),"LIGA // %s",Leagues::names[league]);Hud::fitText(d,92,16,d.width()-292,title,Hud::TEXT,2);Hud::text(d,92,62,"ERGEBNISSE & TABELLE",Hud::ORANGE);
  Layout l=layout(d.width(),d.height());int gp=turn%Leagues::pages(s.gameCount,l.gameRows),tp=turn%Leagues::pages(s.rowCount,l.tableRows);char info[56];
  snprintf(info,sizeof(info),"ERGEBNISSE %d/%d",gp+1,Leagues::pages(s.gameCount,l.gameRows));Hud::text(d,l.gameX,l.gameY-34,info,Hud::ORANGE);

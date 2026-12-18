@@ -2,6 +2,7 @@
 #include "FavoritesModel.h"
 #include "DashboardView.h"
 #include "FavoritesExtraLogos.h"
+#include "EsperView.h"
 namespace FavoritesView {
 struct Rect{int x,y,w,h;};
 inline Rect card(int w,int h,int index){int cols=w>h?3:2,rows=(Favorites::Count+cols-1)/cols,gap=8,cw=(w-48-(cols-1)*gap)/cols,ch=(h-180-(rows-1)*gap)/rows;return {24+(index%cols)*(cw+gap),124+(index/cols)*(ch+gap),cols==2&&index==8?w-48:cw,ch};}
@@ -17,6 +18,7 @@ inline void line(char*out,size_t cap,const char*label,const Leagues::Game&g,uint
  }
 }
 template<class S>void draw(S&d,const Favorites::Entry*entries,uint32_t now,bool offline){
+ if(EsperView::active(d)){EsperView::favorites(d,entries,now,offline,[&](int i,int x,int y){logo(d,i,x,y);});return;}
  Hud::base(d);d.fillRect(88,12,d.width()-276,80,Hud::BACKGROUND);Hud::fitText(d,92,16,d.width()-292,"MEINE TEAMS",Hud::TEXT,2);Hud::fitText(d,92,62,d.width()-292,"LETZTE 2 / LIVE / NAECHSTES",Hud::ORANGE);
  for(int i=0;i<Favorites::Count;++i){auto r=card(d.width(),d.height(),i);Hud::frame(d,r.x,r.y,r.w,r.h);logo(d,i,r.x+6,r.y+4);DashboardView::small(d,r.x+52,r.y+5,Favorites::teams[i].name,Hud::TEXT,r.w-60);
   const auto&e=entries[i];bool old=Favorites::stale(e,now,offline);char info[100];snprintf(info,sizeof(info),"%s",!e.updated?e.error?"ABRUF FEHLER":"LADE DATEN":old?"DATEN VERALTET":"ABRUF OK");DashboardView::small(d,r.x+52,r.y+23,info,old?Hud::SECONDARY:Hud::MUTED,r.w-60);
